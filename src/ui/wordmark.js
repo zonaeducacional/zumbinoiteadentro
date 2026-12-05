@@ -25,13 +25,13 @@ export function loadFonts(doc = typeof document !== 'undefined' ? document : nul
 // the Nightjar: a small bird in a glide, wings swept back
 export const BIRD_PATH = 'M1 9c7-4 14-3 20 3 3-6 10-10 22-9-8 3-13 7-16 13l-4 5-3-5C16 11 9 9 1 9z';
 const BIRD_SVG = `<svg class="gs-wm-bird" viewBox="0 0 44 22" aria-hidden="true"><path d="${BIRD_PATH}"/></svg>`;
-const INNER = `<span class="gs-wm-a" aria-hidden="true">Graveyard</span><span class="gs-wm-band" aria-hidden="true">${BIRD_SVG}</span><span class="gs-wm-b" aria-hidden="true">Shift</span>`;
-export const WORDMARK_HTML = `<h1 class="gs-wm" aria-label="Graveyard Shift">${INNER}</h1>`;
+const INNER = `<span class="gs-wm-a" aria-hidden="true">A Última</span><span class="gs-wm-band" aria-hidden="true">${BIRD_SVG}</span><span class="gs-wm-b" aria-hidden="true">Parada</span>`;
+export const WORDMARK_HTML = `<h1 class="gs-wm" aria-label="A Última Parada">${INNER}</h1>`;
 
 export function createWordmark({ tag = 'h1', doc = document } = {}) {
   const el = doc.createElement(tag);
   el.className = 'gs-wm';
-  el.setAttribute('aria-label', 'Graveyard Shift');
+  el.setAttribute('aria-label', 'A Última Parada');
   el.innerHTML = INNER; // a constant string, no user text
   return el;
 }
