@@ -22,30 +22,28 @@
 #boot .ld-art { position: absolute; inset: -4%; }
 #boot .ld-art::before {
   content: ''; position: absolute; inset: 0;
-  background: url('../../assets/keyart/keyart-lqip.webp') 58% 50% / cover no-repeat;
+  background: url('../../assets/keyart/keyart-lqip.webp') 50% 50% / cover no-repeat;
   filter: blur(18px) saturate(1.1); transform: scale(1.06);
 }
 #boot .ld-art img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%;
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;
   opacity: 0; transition: opacity .5s ease;
   animation: ld-drift 26s ease-out both;
 }
 #boot .ld-art img.on { opacity: 1; }
 @keyframes ld-drift { from { transform: scale(1.06); } to { transform: scale(1); } }
 
-/* legibility: dark from the upper left (the wordmark) and the bottom (the bar and the tip) */
+/* legibility: dark from the bottom (the bar and the tip) with a gentle outer vignette */
 #boot .ld-shade {
   position: absolute; inset: 0;
   background:
-    radial-gradient(120% 90% at 0% 0%, rgba(5, 7, 10, .82) 0%, rgba(5, 7, 10, .42) 42%, rgba(5, 7, 10, 0) 70%),
-    linear-gradient(to top, rgba(5, 7, 10, .94) 0%, rgba(5, 7, 10, .55) 22%, rgba(5, 7, 10, 0) 46%),
-    linear-gradient(rgba(5, 7, 10, .18), rgba(5, 7, 10, .18));
+    linear-gradient(to top, rgba(5, 7, 10, .92) 0%, rgba(5, 7, 10, .48) 18%, rgba(5, 7, 10, 0) 38%),
+    radial-gradient(ellipse at center, rgba(5, 7, 10, 0) 56%, rgba(5, 7, 10, .38) 100%);
 }
 
-/* ---------- wordmark ---------- */
+/* ---------- wordmark (screen-reader-only: title is baked into the key art) ---------- */
 #boot .ld-top {
-  position: absolute; left: calc(var(--m) + var(--sl)); top: calc(var(--m) * .9 + var(--st));
-  right: calc(var(--m) + var(--sr)); max-width: calc(820 * var(--u) + 200px);
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 /* The wordmark is the same markup and CSS as the title screen's: src/ui/wordmark.js + wordmark.css are the
    source of truth (loading.js imports wordmark.css; the markup in index.html mirrors WORDMARK_HTML). Keep them
@@ -88,15 +86,14 @@
 /* ---------- portrait: the wordmark across the top, the art kept on the figure and the crowd ---------- */
 @media (orientation: portrait) {
   #boot { --u: calc(100vw / 1080); --m: max(20px, calc(70 * var(--u))); }
-  #boot .ld-art img, #boot .ld-art::before { object-position: 76% 50%; background-position: 76% 50%; }
+  #boot .ld-art img, #boot .ld-art::before { object-position: 50% 50%; background-position: 50% 50%; }
   #boot { --wm-size: max(26px, calc(96 * var(--u))); }
   #boot .ld-tag { font-size: max(11px, calc(30 * var(--u))); }
   #boot .ld-tip { font-size: max(13px, calc(36 * var(--u))); min-height: 5.8em; }
   #boot .ld-tip .k { display: block; margin: 0 0 .35em; }
   #boot .ld-shade {
     background:
-      linear-gradient(to bottom, rgba(5, 7, 10, .9) 0%, rgba(5, 7, 10, .5) 26%, rgba(5, 7, 10, 0) 44%),
-      linear-gradient(to top, rgba(5, 7, 10, .95) 0%, rgba(5, 7, 10, .6) 26%, rgba(5, 7, 10, 0) 48%);
+      linear-gradient(to top, rgba(5, 7, 10, .94) 0%, rgba(5, 7, 10, .55) 22%, rgba(5, 7, 10, 0) 44%);
   }
 }
 /* short landscape phones: everything a notch smaller so the art still shows between the two blocks */
