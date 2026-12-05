@@ -41,7 +41,7 @@ export function createRenderer(G) {
   const host = document.getElementById('app');
   const canvas = document.createElement('canvas');
   // The default framebuffer only ever receives the final fullscreen pass: no depth, stencil or MSAA.
-  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: G.device && G.device.touch ? 'default' : 'high-performance' });
   const hasFloat = !!(gl && gl.getExtension('EXT_color_buffer_float'));
   const hasHalfFloat = !!(gl && (hasFloat || gl.getExtension('EXT_color_buffer_half_float')));
   if (!gl || !hasHalfFloat) {

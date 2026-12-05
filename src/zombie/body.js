@@ -49,7 +49,8 @@ function wardrobe(sex, build) {
 // and reports to the boot bar.
 function bodyMaps(G) {
   if (maps) return maps;
-  const size = (G.quality && G.quality.charTex) || 2048;
+  const rawSize = (G.quality && G.quality.charTex) || 2048;
+  const size = G.device && G.device.phone ? Math.min(rawSize, 512) : rawSize;
   const base = wardrobe('m', 'average');
   const report = (f) => {
     for (const fn of progressFns) fn(f, 'zombies');
@@ -80,12 +81,14 @@ function bodyMaps(G) {
     // waits for the GPU (any first draw, any read-back) wait for all of them.
     const gl = G.renderer && G.renderer.getContext ? G.renderer.getContext() : null;
     const fences = !!(gl && typeof gl.fenceSync === 'function');
+    const isTouch = !!(G.device && G.device.touch);
     let fence = null; let fencedAt = 0; let fencedJob = null;
     const SLOW_STEP_MS = 120; // a step the GPU took longer than this over: the next ones are cut smaller
     const FAST_STEP_MS = 40; // and under this, larger again
-    // Start in small pieces (smaller still on a software renderer) and grow while the GPU keeps up:
+    // Start in small pieces (smaller still on a software renderer or touch GPU) and grow while the GPU keeps up:
     // the first region is the largest, and a GPU still drawing it holds up whatever waits on it next.
-    skin.bands = isSoftwareRenderer(rendererName(gl)) ? 32 : 8;
+    skin.bands = isSoftwareRenderer(rendererName(gl)) || isTouch ? 32 : 8;
+    if (isTouch) cloth.perStep = 4;
     const gpuBusy = () => {
       if (!fence) return false;
       if (gl.isContextLost()) { fence = null; return false; }
@@ -99,6 +102,7 @@ function bodyMaps(G) {
       return false;
     };
     const tick = () => {
+      if (isTouch && typeof window !== 'undefined' && !window.__ready) { setTimeout(tick, 120); return; }
       const j = !skin.done ? skin : !cloth.done ? cloth : null;
       if (!j) { done(); return; }
       if (gpuBusy()) { requestAnimationFrame(tick); return; }

@@ -304,8 +304,10 @@ export function createWarm(G) {
   const finished = new WeakSet();
   return async function warm(opts = {}) {
     const r = G.renderer;
+    const isTouch = !!(G.device && G.device.touch);
+    const chunk = isTouch ? 3 : CHUNK;
     const o = {
-      parallel: canCompileInParallel(r), capMs: CAP_MS, sliceMs: SLICE_MS, pollMs: POLL_MS,
+      parallel: canCompileInParallel(r), capMs: CAP_MS, sliceMs: isTouch ? 20 : SLICE_MS, pollMs: POLL_MS,
       now: () => performance.now(), wait: yieldToPage, onProgress: () => {}, ...opts,
     };
     const t0 = o.now();
@@ -348,8 +350,8 @@ export function createWarm(G) {
       if (!fresh.length) break;
       if (o.parallel) {
         for (const group of groupEntries(fresh)) {
-          for (let i = 0; i < group.length; i += CHUNK) {
-            compileEntries(r, group.slice(i, i + CHUNK));
+          for (let i = 0; i < group.length; i += chunk) {
+            compileEntries(r, group.slice(i, i + chunk));
             await breathe();
             if (lost()) break;
           }

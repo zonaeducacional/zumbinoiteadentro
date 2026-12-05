@@ -11,7 +11,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 tools="$ANDROID_HOME/build-tools/35.0.0"
 platform="$ANDROID_HOME/platforms/android-35/android.jar"
-apk_out="dist/A-Ultima-Parada-v1.0.1-Android.apk"
+apk_out="dist/A-Ultima-Parada-v1.0.2-Android.apk"
 
 NODE_BIN="/home/sergio/.nvm/versions/node/v22.23.3/bin/node"
 if [[ ! -x "$NODE_BIN" ]]; then

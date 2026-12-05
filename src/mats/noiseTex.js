@@ -129,8 +129,11 @@ function placeholders() {
 }
 
 // Returns { tNzA, tNzB, tAgg, ms }. Leaves the renderer's target, clear state and viewport as found.
-export function createNoiseTextures(renderer) {
+export function createNoiseTextures(renderer, opts = {}) {
   if (!renderer || renderer.stub || !renderer.getContext) return placeholders();
+  const res = opts.mobile ? 64 : NZ_RES;
+  const aggRes = opts.mobile ? 512 : AGG_RES;
+  const gl = renderer.getContext();
   const t0 = performance.now();
   const mat = new ShaderMaterial({
     uniforms: { uZ: { value: 0 }, uMode: { value: 0 } },
@@ -147,28 +150,31 @@ export function createNoiseTextures(renderer) {
   renderer.shadowMap.autoUpdate = false;
   renderer.autoClear = false;
   const volume = (mode) => {
-    const rt = new WebGL3DRenderTarget(NZ_RES, NZ_RES, NZ_RES, { depthBuffer: false });
+    const rt = new WebGL3DRenderTarget(res, res, res, { depthBuffer: false });
     setup(rt.texture);
     rt.texture.generateMipmaps = false;
     mat.uniforms.uMode.value = mode;
-    for (let z = 0; z < NZ_RES; z++) {
-      mat.uniforms.uZ.value = (z + 0.5) / NZ_RES;
-      if (z === NZ_RES - 1) rt.texture.generateMipmaps = true;     // build the mip chain once, after the last slice
+    for (let z = 0; z < res; z++) {
+      mat.uniforms.uZ.value = (z + 0.5) / res;
+      if (z === res - 1) rt.texture.generateMipmaps = true;     // build the mip chain once, after the last slice
       renderer.setRenderTarget(rt, z);
       renderer.render(scene, cam);
+      if (gl && (z & 7) === 7) gl.flush();
     }
+    if (gl) gl.flush();
     return rt;
   };
   let out;
   try {
     const a = volume(0), b = volume(1);
-    const agg = new WebGLRenderTarget(AGG_RES, AGG_RES, { depthBuffer: false });
+    const agg = new WebGLRenderTarget(aggRes, aggRes, { depthBuffer: false });
     setup(agg.texture);
     agg.texture.generateMipmaps = true;
     agg.texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     mat.uniforms.uMode.value = 2;
     renderer.setRenderTarget(agg);
     renderer.render(scene, cam);
+    if (gl) gl.flush();
     out = { tNzA: a.texture, tNzB: b.texture, tAgg: agg.texture, targets: [a, b, agg] };
   } catch (e) {
     console.error(`[mats] noise texture generation failed: ${e.message}`);

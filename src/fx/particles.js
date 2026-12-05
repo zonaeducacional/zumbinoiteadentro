@@ -433,6 +433,7 @@ export function createFx(G) {
   const atlases = createAtlases(post, {
     scale: tier === 'low' || tier === 'mobile' || soft ? 0.5 : 1,
     now: !!(G.params && (G.params.shot || G.params.step)),
+    defer: !!(G.device && G.device.touch),
   });
   if (typeof window !== 'undefined') { window.__fxBake = atlases.stats; window.__fxAtlases = atlases; } // load cost and targets, for the harness
   // The fx clock: particle and decal ages are measured on it. A staged shot pins it.

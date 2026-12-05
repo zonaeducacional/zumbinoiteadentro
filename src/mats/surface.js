@@ -438,7 +438,7 @@ export function createMats(G) {
   const rng = G.rng.fork('mats');
   const shared = { uTime: { value: 0 }, uRain: { value: 0.7 }, uWetness: { value: 0.85 } };
   // noise textures: generated once here, on the GPU (noiseTex.js); every material samples them
-  const noise = createNoiseTextures(G.renderer);
+  const noise = createNoiseTextures(G.renderer, { mobile: !!(G.device && G.device.touch) || (G.quality && G.quality.tier === 'mobile') });
   const noiseU = { tNzA: { value: noise.tNzA }, tNzB: { value: noise.tNzB } };
   // quality: SURF_Q define on every material, kept in step with G.quality
   const qLevel = () => ({ low: 0, medium: 1, high: 2 })[(G.quality && (G.quality.name || G.quality.preset)) || 'high'] ?? 2;
