@@ -8,7 +8,7 @@
 // centre, under the safe-area inset: away from the crosshair, the stick zone and the buttons.
 // mode() is pure, for tests.
 export const TOAST_MS = 5000;
-export const TURN_TEXT = 'Turn your phone sideways for a bigger view';
+export const TURN_TEXT = 'Gire o celular na horizontal para ampliar a visão';
 const KEY = 'graveyard-shift.turnHint';
 
 // What to show: 'off' | 'line' (glyph and words) | 'glyph' (glyph alone).
@@ -26,7 +26,7 @@ export function createOrient(G, host, { enabled = true } = {}) {
   const el = document.createElement('button');
   el.type = 'button';
   el.className = 'gs-turn';
-  el.setAttribute('aria-label', `${TURN_TEXT}. Tap to hide`);
+  el.setAttribute('aria-label', `${TURN_TEXT}. Toque para ocultar`);
   el.hidden = true;
   const NS = 'http://www.w3.org/2000/svg';
   const art = document.createElementNS(NS, 'svg');

@@ -47,11 +47,11 @@ function createHintView(G, { onClose }) {
   const el = h('div', 'gs-hint');
   el.setAttribute('role', 'status');
   const txt = h('span', 't');
-  const hide = h('span', 'hide', 'H to hide'); // a locked mouse cannot click the cross
+  const hide = h('span', 'hide', 'H para ocultar'); // a locked mouse cannot click the cross
   const x = h('button', 'x', '\u2715');
   x.type = 'button';
-  x.setAttribute('aria-label', 'Dismiss hint');
-  x.title = 'Dismiss (H)';
+  x.setAttribute('aria-label', 'Fechar dica');
+  x.title = 'Fechar (H)';
   x.addEventListener('click', (e) => { e.preventDefault(); onClose(); });
   el.append(txt, hide, x);
   const remove = G.ui.addPanel('hint', el, { corner: 'tc', order: 1 });
@@ -238,8 +238,8 @@ export function createHints(G, opts = {}) {
 export function settingsRowSpecs(hints) {
   const seenCount = () => { let n = 0; for (const d of hints.defs) if (hints.seen(d.id)) n++; return n; };
   return [
-    { id: 'hints', label: 'Hints', options: [{ v: true, label: 'On' }, { v: false, label: 'Off' }], get: () => hints.enabled, set: (v) => { hints.enabled = v === true || v === 'true'; } },
-    { id: 'hintsAgain', label: 'Show hints again', options: [{ v: 'reset', label: 'Reset' }], get: () => '', set: () => { hints.reset(); }, note: () => { const n = seenCount(); return n ? `${n} seen` : 'None seen yet'; } },
+    { id: 'hints', label: 'Dicas', options: [{ v: true, label: 'Sim' }, { v: false, label: 'Não' }], get: () => hints.enabled, set: (v) => { hints.enabled = v === true || v === 'true'; } },
+    { id: 'hintsAgain', label: 'Mostrar dicas novamente', options: [{ v: 'reset', label: 'Redefinir' }], get: () => '', set: () => { hints.reset(); }, note: () => { const n = seenCount(); return n ? `${n} vistas` : 'Nenhuma vista ainda'; } },
   ];
 }
 function mountSettingsRows(G, hints) {
@@ -271,7 +271,7 @@ function mountExtras(G, hints) {
   let obj = null;
   guard('panels', () => createPanels(G, { addPanel, overlay, staged, query }));
   guard('objective', () => {
-    const sample = staged ? { text: 'Open the Diner door \u2014 750', target: [30, -34] } : null;
+    const sample = staged ? { text: 'Abrir porta da lanchonete \u2014 750', target: [30, -34] } : null;
     obj = createObjectiveView(G, { sample, overlay, addPanel });
     return { update: (dt) => obj.update(dt, hints.target()) };
   });

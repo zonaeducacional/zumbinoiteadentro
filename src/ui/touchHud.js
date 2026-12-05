@@ -80,8 +80,8 @@ export const ICONS = {
 const SVG = 'http://www.w3.org/2000/svg';
 // The FIRE glyph and its title for a fire mode ('auto' holds; anything else is a tap a shot).
 export const fireGlyph = (mode) => (mode === 'auto' ? 'fireAuto' : 'fire');
-const FIRE_TITLES = { fire: 'Fire: tap to shoot', fireAuto: 'Fire: hold to keep shooting' };
-const LABELS = { fire: 'Fire', ads: 'Aim', reload: 'Reload', jump: 'Jump', melee: 'Melee', throw: 'Throw', pause: 'Pause', swap: 'Swap weapon', interact: 'Use' };
+const FIRE_TITLES = { fire: 'Atirar: toque para disparar', fireAuto: 'Atirar: segure para disparo contínuo' };
+const LABELS = { fire: 'Atirar', ads: 'Mirar', reload: 'Recarregar', jump: 'Pular', melee: 'Faca', throw: 'Arremessar', pause: 'Pausar', swap: 'Trocar arma', interact: 'Usar' };
 
 const h = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -182,7 +182,7 @@ export function createTouchHud(G, host) {
       ring.style.strokeDasharray = `${ringC.toFixed(1)}`; ring.style.strokeDashoffset = `${ringC.toFixed(1)}`;
       ring.setAttribute('transform', 'rotate(-90 50 50)');
       svg.appendChild(track); svg.appendChild(ring);
-      verbEl = h('span', 'verb', 'USE'); priceEl = h('span', 'price');
+      verbEl = h('span', 'verb', 'USAR'); priceEl = h('span', 'price');
       b.appendChild(svg); b.appendChild(verbEl); b.appendChild(priceEl);
     } else {
       const svg = document.createElementNS(SVG, 'svg');

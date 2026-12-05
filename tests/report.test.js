@@ -666,11 +666,11 @@ describe('client: api and status cache', () => {
 
 describe('client: copy', () => {
   it('matches the expected layout', () => {
-    expect(SENT_TEXT).toBe('Thanks — report sent.');
-    expect(reportErrorText({ error: 'rate_limited' })).toBe('You’ve sent a few already. Try again later.');
-    expect(reportErrorText({ error: 'rate_limited', scope: 'global' })).toBe('You’ve sent a few already. Try again later.');
-    for (const e of ['offline', 'server', 'disabled', 'whatever']) expect(reportErrorText({ error: e })).toBe('Couldn’t send it. Check your connection and try again.');
-    expect(fieldErrorText('message_short')).toBe('Write at least 10 characters.');
+    expect(SENT_TEXT).toBe('Valeu — relato enviado.');
+    expect(reportErrorText({ error: 'rate_limited' })).toBe('Você já enviou vários relatos recentemente. Tente mais tarde.');
+    expect(reportErrorText({ error: 'rate_limited', scope: 'global' })).toBe('Você já enviou vários relatos recentemente. Tente mais tarde.');
+    for (const e of ['offline', 'server', 'disabled', 'whatever']) expect(reportErrorText({ error: e })).toBe('Não foi possível enviar. Verifique sua conexão e tente novamente.');
+    expect(fieldErrorText('message_short')).toBe('Escreva pelo menos 10 caracteres.');
   });
   it('a 2000-character CJK message with full context is over the 6 KB body cap and is caught before sending', () => {
     const big = { kind: 'bug', message: '\u6F22'.repeat(2000), contact: '', context: { ua: 'u'.repeat(200), viewport: '1920x1080' } };

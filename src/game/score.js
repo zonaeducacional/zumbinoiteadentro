@@ -29,15 +29,15 @@ export function createScore() {
     summary({ round = 0, earned = 0, spent = 0, best = 0, newBest = false } = {}) {
       const acc = s.accuracy;
       const rows = [
-        { label: 'Round reached', value: String(round) },
-        { label: 'Kills', value: String(s.kills) },
-        { label: 'Headshots', value: String(s.headshots) },
-        { label: 'Accuracy', value: `${Math.round(acc * 100)}%` },
-        { label: 'Points earned', value: String(earned) },
-        { label: 'Points spent', value: String(spent) },
-        { label: 'Doors opened', value: String(s.doors) },
-        { label: 'Time', value: clock(s.seconds) },
-        { label: 'Best round', value: newBest ? `${best} (new)` : String(best) },
+        { label: 'Rodada alcançada', value: String(round) },
+        { label: 'Eliminações', value: String(s.kills) },
+        { label: 'Tiros na cabeça', value: String(s.headshots) },
+        { label: 'Precisão', value: `${Math.round(acc * 100)}%` },
+        { label: 'Pontos ganhos', value: String(earned) },
+        { label: 'Pontos gastos', value: String(spent) },
+        { label: 'Portas abertas', value: String(s.doors) },
+        { label: 'Tempo', value: clock(s.seconds) },
+        { label: 'Melhor rodada', value: newBest ? `${best} (novo)` : String(best) },
       ];
       return { round, kills: s.kills, headshots: s.headshots, accuracy: acc, earned, spent, seconds: s.seconds, doors: s.doors, best, newBest, rows };
     },

@@ -61,7 +61,7 @@ describe('weapon table', () => {
     const s = createSlot('pistol');
     expect(statsFor(s).damage).toBe(40);
     s.upgraded = true;
-    expect(statsFor(s)).toMatchObject({ damage: 80, mag: 18, reserve: 72, maxReserve: 144, upgraded: true, name: 'Wren 9 "Night Owl"' });
+    expect(statsFor(s)).toMatchObject({ damage: 80, mag: 18, reserve: 72, maxReserve: 144, upgraded: true, name: 'Wren 9 "Coruja Noturna"' });
     s.attachments.add('mag');
     expect(statsFor(s).mag).toBe(27);
     expect(statsFor(createSlot('smg')).upgraded).toBe(false);
@@ -205,7 +205,7 @@ describe('arsenal', () => {
     expect(w.upgrade()).toBe(true);
     expect(statsFor(w.slots[0]).damage).toBe(80);
     expect(w.def.damage).toBe(80);
-    expect(w.name).toBe('Wren 9 "Night Owl"');
+    expect(w.name).toBe('Wren 9 "Coruja Noturna"');
     expect(w.ammo).toMatchObject({ mag: 18, reserve: 72 });
     expect(w.upgrade()).toBe(false);
     expect(w.upgrade('smg')).toBe(false); // not held

@@ -112,8 +112,8 @@ export function anyDoorOpen(G) {
   return false;
 }
 
-export const doorName = (d) => (/\b(door|gate)\b/i.test(d.label) ? d.label : `${d.label} door`);
-export const noun = (it) => String((it && it.label) || 'Search').replace(/^Search\s+/i, '') || 'car';
+export const doorName = (d) => (/\b(porta|portão)\b/i.test(d.label) ? d.label : `porta da ${d.label.toLowerCase()}`);
+export const noun = (it) => String((it && it.label) || 'Vasculhar').replace(/^Vasculhar\s+/i, '') || 'carro';
 
 // ---- copy parts: "Hold [F] to search" -> [{t:'Hold ', key:false}, {t:'F', key:true}, ...] -----------
 export function parseCopy(s) {
@@ -131,7 +131,7 @@ export function parseCopy(s) {
   return out;
 }
 // [@melee] is the melee button's own icon; read aloud it is "the melee button"
-export const plainCopy = (s) => String(s == null ? '' : s).replace(/\[@([^\]]+)\]/g, 'the $1 button').replace(/\[([^\]]+)\]/g, '$1');
+export const plainCopy = (s) => String(s == null ? '' : s).replace(/\[@([^\]]+)\]/g, 'o botão $1').replace(/\[([^\]]+)\]/g, '$1');
 
 // ---- the table --------------------------------------------------------------------------------
 const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return Math.abs(d); };
@@ -151,7 +151,7 @@ export const HINTS = [
   {
     id: 'move', on: ['round:start'], priority: 100, seconds: 6,
     when: (G, ev) => !!ev && ev.n === 1,
-    text: { key: '[W][A][S][D] to move, mouse to look', touch: 'Left thumb moves, a tap there jumps. Drag the right side to look' },
+    text: { key: '[W][A][S][D] para mover, mouse para olhar', touch: 'Polegar esquerdo move; toque lá para pular. Arraste na direita para olhar' },
     until: (G, a) => {
       const p = playerPos(G);
       if (!p) return false;
@@ -180,23 +180,23 @@ export const HINTS = [
       }
       return false;
     },
-    text: { key: 'Click to shoot, right-click to aim', touch: 'Crosshair on them, tap [@fire] to shoot. Hold it with automatic guns' },
+    text: { key: 'Clique para atirar, botão direito para mirar', touch: 'Mire neles e toque em [@fire] para atirar. Segure com armas automáticas' },
     until: (G, a, c) => c.hits > a.at.hits,
   },
   {
     id: 'points', on: ['points:add'], priority: 80, seconds: 8,
     when: (G, ev) => !!ev && ev.amount > 0,
-    text: { key: `Points: ${P.hit} a hit, ${P.kill} a kill, ${P.headshotKill} a headshot kill. Spend them at the wall` },
+    text: { key: `Pontos: ${P.hit} por acerto, ${P.kill} por eliminação, ${P.headshotKill} na cabeça. Gaste na parede` },
   },
   {
     id: 'rounds', on: ['round:start'], priority: 30, seconds: 7,
     when: (G, ev) => !!ev && ev.n === 2,
-    text: { key: 'The big number is the round. Each one brings more, and tougher' },
+    text: { key: 'O número grande é a rodada. Cada uma traz mais zumbis e mais fortes' },
   },
   {
     id: 'sprint', on: ['round:start'], priority: 28,
     when: (G, ev) => !!ev && ev.n === 3,
-    text: { key: "Hold [Shift] to sprint — you can't shoot while sprinting", touch: 'Push the stick all the way to sprint' },
+    text: { key: 'Segure [Shift] para correr — não dá para atirar correndo', touch: 'Empurre o direcional até o fim para correr' },
     until: (G) => !!(G.input && G.input.sprint),
   },
   {
@@ -205,13 +205,13 @@ export const HINTS = [
       const a = G.weapon && G.weapon.ammo;
       return !!a && a.mag <= 3 && a.reserve > 0 && !G.weapon.reloading;
     },
-    text: { key: '[R] to reload', touch: 'Tap [@reload] to reload' },
+    text: { key: '[R] para recarregar', touch: 'Toque em [@reload] para recarregar' },
     until: (G, a, c) => c.reloads > a.at.reloads,
   },
   {
     id: 'lowAmmo', on: ['weapon:low'], priority: 75, seconds: 8,
     when: (G, ev) => !!ev && ev.reserve > 0,
-    text: { key: 'Low on ammo. Buy more at the marked wall' },
+    text: { key: 'Pouca munição. Compre mais na parede marcada' },
     until: (G, a, c) => c.buys > a.at.buys,
     target: ammoTarget,
   },
@@ -219,8 +219,8 @@ export const HINTS = [
     id: 'noAmmo', on: ['weapon:empty'], priority: 95, seconds: 14,
     when: (G) => slotsEmpty(G),
     text: {
-      key: (G) => `Out of ammo. Buy at the wall${G.weapon && G.weapon.melee ? ', or press [V] to knife them' : ''}`,
-      touch: (G) => `Out of ammo. Buy at the wall${G.weapon && G.weapon.melee ? ', or tap [@melee]' : ''}`,
+      key: (G) => `Sem munição. Compre na parede${G.weapon && G.weapon.melee ? ', ou aperte [V] para usar a faca' : ''}`,
+      touch: (G) => `Sem munição. Compre na parede${G.weapon && G.weapon.melee ? ', ou toque em [@melee]' : ''}`,
     },
     until: (G, a, c) => c.buys > a.at.buys || !slotsEmpty(G),
     target: ammoTarget,
@@ -228,7 +228,7 @@ export const HINTS = [
   {
     id: 'wallBuy', on: 'tick', priority: 50,
     when: (G) => focusIs(G, 'wallAmmo', 'wallWeapon'),
-    text: { key: 'Press [F] to buy here', touch: 'Tap [BUY]' },
+    text: { key: 'Aperte [F] para comprar aqui', touch: 'Toque em [COMPRAR]' },
     until: (G, a, c) => c.buys > a.at.buys || !focusIs(G, 'wallAmmo', 'wallWeapon'),
   },
   {
@@ -237,7 +237,7 @@ export const HINTS = [
       const s = G.weapon && G.weapon.slots;
       return Array.isArray(s) && !!s[0] && !!s[1];
     },
-    text: { key: '[Q] or [1] / [2] switches guns', touch: 'Tap [@swap] to switch guns' },
+    text: { key: '[Q] ou [1] / [2] troca de arma', touch: 'Toque em [@swap] para trocar de arma' },
     until: (G, a, c) => c.switches > a.at.switches,
   },
   {
@@ -251,7 +251,7 @@ export const HINTS = [
       }
       return false;
     },
-    text: { key: 'Too close? [V] swings your knife', touch: 'Too close? Tap [@melee]' },
+    text: { key: 'Perto demais? [V] usa a faca', touch: 'Perto demais? Toque em [@melee]' },
     until: (G, a, c) => c.swings > a.at.swings,
   },
   {
@@ -262,7 +262,7 @@ export const HINTS = [
       return !!d && G.game.points >= d.cost;
     },
     text: {
-      key: (G) => { const d = nextDoor(G); return d ? `You can afford the ${doorName(d)}: ${d.cost}` : 'You can afford a door'; },
+      key: (G) => { const d = nextDoor(G); return d ? `Você já pode abrir: ${doorName(d)} (${d.cost})` : 'Você já pode abrir uma porta'; },
     },
     until: (G, a, c) => c.opened > a.at.opened,
     target: (G) => pointOf(nextDoor(G)),
@@ -270,14 +270,14 @@ export const HINTS = [
   {
     id: 'power', on: ['door:open'], priority: 62, seconds: 8,
     when: (G) => !powerOn(G),
-    text: { key: 'The power is off. The switch is in the garage' },
+    text: { key: 'A energia está desligada. A chave fica na oficina' },
     until: (G, a, c) => c.powered > a.at.powered,
     target: (G) => (G.level && G.level.power && G.level.power.pos ? [px(G.level.power.pos), pz(G.level.power.pos)] : null),
   },
   {
     id: 'needsPower', on: 'tick', priority: 55,
     when: (G) => !powerOn(G) && focusIs(G, 'bench', 'machine'),
-    text: { key: 'No power yet. The switch is in the garage' },
+    text: { key: 'Sem energia ainda. A chave fica na oficina' },
     until: (G, a, c) => c.powered > a.at.powered || !focusIs(G, 'bench', 'machine'),
     target: (G) => (G.level && G.level.power && G.level.power.pos ? [px(G.level.power.pos), pz(G.level.power.pos)] : null),
   },
@@ -288,35 +288,35 @@ export const HINTS = [
       const b = nearestOf(G, 'bench', 14);
       return !!b && G.game.points >= (b.cost || BENCH_COST);
     },
-    text: { key: `Upgrade bench: ${BENCH_COST}` },
+    text: { key: `Bancada de melhoria: ${BENCH_COST}` },
     until: (G, a, c) => c.upgrades > a.at.upgrades || c.buys > a.at.buys,
     target: (G) => pointOf(nearestOf(G, 'bench', 99)),
   },
   {
     id: 'box', on: 'tick', priority: 50,
     when: (G) => near(G, 'box', 8),
-    text: { key: `The weapon box: ${BOX_COST} for a random gun` },
+    text: { key: `Caixa de armas: ${BOX_COST} por uma arma aleatória` },
     until: (G, a, c) => c.rolls > a.at.rolls || !near(G, 'box', 12),
   },
   {
     id: 'search', on: 'tick', priority: 45, seconds: 7,
     when: (G) => near(G, 'search', 5),
     text: {
-      key: (G) => `Hold [F] to search the ${noun(nearestOf(G, 'search', 12)) || 'car'} — once only`,
-      touch: (G) => `Hold [SEARCH]. One search per ${noun(nearestOf(G, 'search', 12)) || 'car'}`,
+      key: (G) => `Segure [F] para vasculhar (${noun(nearestOf(G, 'search', 12)) || 'carro'}) — só uma vez`,
+      touch: (G) => `Segure [VASCULHAR]. Só uma vez por ${noun(nearestOf(G, 'search', 12)) || 'carro'}`,
     },
     until: (G, a, c) => c.searches > a.at.searches || !near(G, 'search', 8),
   },
   {
     id: 'powerup', on: ['powerup:drop'], priority: 66, seconds: 6,
     when: () => true,
-    text: { key: 'Walk over the glow to grab it' },
+    text: { key: 'Passe por cima do brilho para pegar' },
     until: (G, a, c) => c.pups > a.at.pups,
   },
   {
     id: 'plates', on: ['armor:change'], priority: 35,
     when: (G, ev) => !!ev && ev.plates > 0,
-    text: { key: 'Armour plates soak damage before your health' },
+    text: { key: 'Placas de colete absorvem dano antes da sua vida' },
   },
   {
     id: 'throw', on: 'tick', priority: 35,
@@ -324,7 +324,7 @@ export const HINTS = [
       const t = G.weapon && G.weapon.throwables;
       return !!t && ((t.frag | 0) + (t.molotov | 0) + (t.decoy | 0)) > 0;
     },
-    text: { key: '[G] to throw, [3] to change', touch: 'Tap [@throw] to throw' },
+    text: { key: '[G] para arremessar, [3] para alternar', touch: 'Toque em [@throw] para arremessar' },
     until: (G, a, c) => c.throws > a.at.throws,
   },
   {
@@ -338,17 +338,17 @@ export const HINTS = [
       }
       return false;
     },
-    text: { key: 'Hold [F] at a broken window: 10 a board', touch: 'Hold [REPAIR] at a broken window: 10 a board' },
+    text: { key: 'Segure [F] em uma janela quebrada: 10 por tábua', touch: 'Segure [CONSERTAR] em uma janela quebrada: 10 por tábua' },
     until: (G, a, c) => c.repairs > a.at.repairs,
   },
-  typeHint('runner', 'Runners: keep moving'),
-  typeHint('armoured', 'Armoured: shoot the head or the back'),
-  typeHint('bloater', 'Bloaters burst: kill them at range'),
-  typeHint('brute', 'Brute: huge health. Keep your distance, aim at the head', 88),
+  typeHint('runner', 'Corredores: continue se mexendo'),
+  typeHint('armoured', 'Blindados: mire na cabeça ou nas costas'),
+  typeHint('bloater', 'Inchados explodem: elimine à distância'),
+  typeHint('brute', 'Brutamontes: muita vida. Mantenha distância e mire na cabeça', 88),
   {
     id: 'revive', on: ['revive'], priority: 92, seconds: 7,
     when: () => true,
-    text: { key: 'Jump Start saved you. Buy another' },
+    text: { key: 'O Reanimador salvou você. Compre outro' },
   },
 ];
 

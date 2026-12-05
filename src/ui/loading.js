@@ -15,18 +15,18 @@ export const TIP_MS = 4000;
 
 // Each tip: { key, touch? } in the player's words; numbers are the tuning's (economy, world, loot, touch).
 export const TIPS = [
-  { key: 'Every hit pays 10 points, a kill 60, a headshot kill 100. Aim for the head.' },
-  { key: 'Knife kills pay 130. When one gets close, press V.', touch: 'Knife kills pay 130. When one gets close, tap the knife.' },
-  { key: 'Points open doors. The diner is 750; the way to the motel and the garage costs more.' },
-  { key: 'The power switch is in the garage. The machines and the upgrade bench do nothing until it is on.' },
-  { key: 'The weapon box is 950 for a random gun. Take it within 10 seconds or it is gone.' },
-  { key: 'Hold F to search a car or a crate. Each one can be searched once.', touch: 'Hold SEARCH at a car or a crate. Each one can be searched once.' },
-  { key: 'Armour plates take the damage before your health does. You can wear three.' },
-  { key: 'With the power on, the upgrade bench makes any gun stronger for 4000.' },
-  { key: "Hold Shift to sprint, but you can't shoot while you're sprinting.", touch: "Push the stick all the way to sprint, but you can't shoot while you're sprinting." },
-  { key: 'Hold F at a broken window to nail the boards back: 10 points a board, up to 200 a round.', touch: 'Hold REPAIR at a broken window to nail the boards back: 10 points a board, up to 200 a round.' },
-  { key: "The ammo crate out front fills whatever gun you're holding. Pistol ammo is 250; bigger guns cost more." },
-  { key: 'Power-ups glow on the ground for 25 seconds. Walk over one to take it.' },
+  { key: 'Cada acerto rende 10 pontos, eliminação 60 e tiro na cabeça 100. Mire na cabeça.' },
+  { key: 'Eliminações com faca rendem 130 pontos. Se um chegar perto, aperte V.', touch: 'Eliminações com faca rendem 130 pontos. Se um chegar perto, toque na faca.' },
+  { key: 'Pontos abrem portas. A lanchonete custa 750; ir ao motel e à oficina custa mais.' },
+  { key: 'A chave de energia fica na oficina. Máquinas e bancada só funcionam com ela ligada.' },
+  { key: 'A caixa de armas custa 950 por uma arma aleatória. Pegue em até 10 segundos ou ela some.' },
+  { key: 'Segure F para vasculhar um carro ou caixote. Cada um só pode ser aberto uma vez.', touch: 'Segure VASCULHAR perto de um carro ou caixote. Só uma vez por item.' },
+  { key: 'Placas de colete absorvem dano antes da sua vida. Você pode equipar até três.' },
+  { key: 'Com a energia ligada, a bancada melhora qualquer arma por 4000 pontos.' },
+  { key: 'Segure Shift para correr, mas não dá para atirar enquanto corre.', touch: 'Empurre o direcional até o limite para correr, mas não dá para atirar.' },
+  { key: 'Segure F numa janela quebrada para pregar tábuas: 10 pontos por tábua, até 200 por rodada.', touch: 'Segure CONSERTAR numa janela quebrada: 10 pontos por tábua, até 200 por rodada.' },
+  { key: 'A caixa de munição lá fora recarrega sua arma atual. Pistola custa 250; maiores custam mais.' },
+  { key: 'Melhorias temporárias brilham no chão por 25 segundos. Passe por cima para pegar.' },
 ];
 
 export const tipText = (tip, touch) => (touch && tip.touch) || tip.key;

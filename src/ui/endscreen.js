@@ -18,7 +18,7 @@ export function summaryRows(summary) {
   const out = [];
   for (const r of rows) {
     if (!r || r.label === undefined || r.value === undefined || r.value === null) continue;
-    if (/^round reached$/i.test(String(r.label))) continue;
+    if (/^rodada alcançada$/i.test(String(r.label))) continue;
     out.push({ label: String(r.label), value: String(r.value) });
   }
   return out;
@@ -27,9 +27,9 @@ export function summaryRows(summary) {
 const SAMPLE = {
   round: 7, newBest: true,
   rows: [
-    { label: 'Round reached', value: '7' }, { label: 'Kills', value: '61' }, { label: 'Headshots', value: '14' }, { label: 'Accuracy', value: '38%' },
-    { label: 'Points earned', value: '5620' }, { label: 'Points spent', value: '5400' }, { label: 'Doors opened', value: '3' },
-    { label: 'Time', value: '11:42' }, { label: 'Best round', value: '7 (new)' },
+    { label: 'Rodada alcançada', value: '7' }, { label: 'Eliminações', value: '61' }, { label: 'Tiros na cabeça', value: '14' }, { label: 'Precisão', value: '38%' },
+    { label: 'Pontos ganhos', value: '5620' }, { label: 'Pontos gastos', value: '5400' }, { label: 'Portas abertas', value: '3' },
+    { label: 'Tempo', value: '11:42' }, { label: 'Melhor rodada', value: '7 (novo)' },
   ],
 };
 
@@ -51,15 +51,15 @@ export function createEndScreen(G, { menus, staged = false }) {
     host = col;
     col.classList.add('gs-endcol');
     els.num = h('div', 'gs-bignum', '0');
-    els.tag = h('span', 'gs-newbest', 'New best');
+    els.tag = h('span', 'gs-newbest', 'Novo recorde');
     els.tag.hidden = true;
     els.rows = h('div', 'gs-endrows');
     els.slot = h('div', 'gs-endslot');
     els.slot.dataset.slot = 'gamertag';
     const head = h('header', 'gs-head');
-    head.append(h('p', 'gs-eyebrow', 'Clocked out'), h('h2', 'gs-h', 'Shift over'));
+    head.append(h('p', 'gs-eyebrow', 'Ponto batido'), h('h2', 'gs-h', 'Fim de turno'));
     const big = h('div', 'gs-bigwrap');
-    const eb = h('p', 'gs-eyebrow', 'Round reached');
+    const eb = h('p', 'gs-eyebrow', 'Rodada alcançada');
     const numRow = h('div', 'gs-endnum');
     numRow.append(els.num, els.tag);
     big.append(eb, numRow);
@@ -67,10 +67,10 @@ export function createEndScreen(G, { menus, staged = false }) {
     const retry = h('button', 'gs-row');
     retry.type = 'button';
     retry.dataset.autofocus = '1';
-    retry.append(h('span', 'k', 'Retry'), h('span', 'lead'), h('span', 'hint', 'Round 1'));
+    retry.append(h('span', 'k', 'Tentar de novo'), h('span', 'lead'), h('span', 'hint', 'Rodada 1'));
     retry.addEventListener('click', () => { G.game?.restart?.(); G.input?.requestLock?.(); });
     const nav = h('nav', 'gs-list');
-    nav.setAttribute('aria-label', 'End of shift');
+    nav.setAttribute('aria-label', 'Fim de turno');
     nav.appendChild(retry);
     els.nav = nav;
     const right = h('div', 'gs-endright');

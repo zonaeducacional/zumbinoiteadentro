@@ -64,11 +64,11 @@ function crateLabel(w, id) {
   const s = slotOf(w, id);
   const key = s && s.upgraded ? `${id}+` : id;
   let l = crateLabels.get(key);
-  if (!l) { l = `${s ? statsFor(s).name : WEAPONS[id].name} ammo`; crateLabels.set(key, l); }
+  if (!l) { l = `Munição de ${s ? statsFor(s).name : WEAPONS[id].name}`; crateLabels.set(key, l); }
   return l;
 }
 export function crateLabelOf(it, w) {
-  if (!w || !w.slots) return (it && it.label) || 'Ammo';
+  if (!w || !w.slots) return (it && it.label) || 'Munição';
   return crateLabel(w, crateWeaponOf(it, w));
 }
 export function crateCostOf(it, w) {

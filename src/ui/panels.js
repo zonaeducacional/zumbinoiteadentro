@@ -9,11 +9,11 @@ export const RING_R = 22;
 const TOAST_LIFE = 2.5;
 const MAX_TOASTS = 3;
 export const BANNER_LIFE = 2;
-const THROW_NAMES = { frag: 'Frag', molotov: 'Molotov', decoy: 'Decoy' };
+const THROW_NAMES = { frag: 'Granada', molotov: 'Molotov', decoy: 'Isca' };
 const THROW_ORDER = ['frag', 'molotov', 'decoy'];
-const ATTACH_NAMES = { sight: 'Sight', mag: 'Extended mag', grip: 'Grip', suppressor: 'Suppressor' };
-const PU_NAMES = (tuning.economy && tuning.economy.powerups && tuning.economy.powerups.names) || { resupply: 'Resupply', oneTap: 'One-Tap', doubleTime: 'Double Time', flashover: 'Flashover' };
-const nameOf = (id) => (id === 'axe' ? 'Fire axe' : id === 'knife' ? 'Knife' : (WEAPONS[id] && WEAPONS[id].name) || String(id));
+const ATTACH_NAMES = { sight: 'Mira', mag: 'Carregador estendido', grip: 'Empunhadura', suppressor: 'Silenciador' };
+const PU_NAMES = (tuning.economy && tuning.economy.powerups && tuning.economy.powerups.names) || { resupply: 'Reabastecimento', oneTap: 'Tiro Fatal', doubleTime: 'Pontos em Dobro', flashover: 'Incêndio Geral' };
+const nameOf = (id) => (id === 'axe' ? 'Machado de incêndio' : id === 'knife' ? 'Faca' : (WEAPONS[id] && WEAPONS[id].name) || String(id));
 const finite = (v, d = 0) => (Number.isFinite(v) ? v : d);
 
 // ---- view-models --------------------------------------------------------------------------------
@@ -57,18 +57,18 @@ export function ringView(progress) {
 export function toastFor(reward, mode) {
   if (!reward || typeof reward !== 'object') return null;
   const item = reward.item;
-  if (mode === 'take') return { icon: 'weapon', text: `${nameOf(item)} taken` };
+  if (mode === 'take') return { icon: 'weapon', text: `Pegou ${nameOf(item)}` };
   switch (reward.kind) {
-    case 'nothing': return { icon: 'nothing', text: 'Nothing here' };
-    case 'ammo': return { icon: 'ammo', text: `+${Math.round(finite(reward.amount))} rounds` };
+    case 'nothing': return { icon: 'nothing', text: 'Nada aqui' };
+    case 'ammo': return { icon: 'ammo', text: `+${Math.round(finite(reward.amount))} balas` };
     case 'points': return { icon: 'points', text: `+${Math.round(finite(reward.amount))}` };
-    case 'medkit': return { icon: 'medkit', text: 'Medkit' };
-    case 'plate': return { icon: 'plate', text: 'Armour plate' };
-    case 'throwable': return { icon: 'throw', text: THROW_NAMES[item] || 'Throwable' };
-    case 'attachment': return { icon: 'attach', text: ATTACH_NAMES[item] || 'Attachment' };
-    case 'powerup': return { icon: 'powerup', text: `${PU_NAMES[item] || 'Power-up'}${reward.amount > 0 ? ` · ${Math.round(reward.amount)}s` : ''}` };
+    case 'medkit': return { icon: 'medkit', text: 'Kit médico' };
+    case 'plate': return { icon: 'plate', text: 'Placa de colete' };
+    case 'throwable': return { icon: 'throw', text: THROW_NAMES[item] || 'Arremessável' };
+    case 'attachment': return { icon: 'attach', text: ATTACH_NAMES[item] || 'Acessório' };
+    case 'powerup': return { icon: 'powerup', text: `${PU_NAMES[item] || 'Melhoria'}${reward.amount > 0 ? ` · ${Math.round(reward.amount)}s` : ''}` };
     case 'weapon': return { icon: 'weapon', text: nameOf(item) };
-    default: return { icon: 'nothing', text: 'Found something' };
+    default: return { icon: 'nothing', text: 'Encontrou algo' };
   }
 }
 // The stack: newest last, at most `max`; returns a new list. Items keep their identity so the DOM can follow.
@@ -78,8 +78,8 @@ export function pushToast(list, toast, now = 0, max = MAX_TOASTS) {
 }
 export function bannerFor(kind, e) {
   const n = String((e && e.n) || 1);
-  if (kind === 'end') return { big: n, small: 'Round cleared' };
-  return { big: n, small: e && e.boss ? 'Boss round' : 'Round' };
+  if (kind === 'end') return { big: n, small: 'Rodada concluída' };
+  return { big: n, small: e && e.boss ? 'Rodada de chefe' : 'Rodada' };
 }
 
 // ---- DOM --------------------------------------------------------------------------------------
@@ -221,13 +221,13 @@ export function createPanels(G, { addPanel, overlay, staged = false, query = new
   on('powerup:take', (e) => {
     if (!e || !e.kind) return;
     if (e.seconds > 0) totals[e.kind] = e.seconds;
-    else pushIt({ icon: 'powerup', text: PU_NAMES[e.kind] || 'Power-up' });
+    else pushIt({ icon: 'powerup', text: PU_NAMES[e.kind] || 'Melhoria' });
   });
   on('search:done', (e) => { if (e && e.reward) pushIt(toastFor(e.reward)); });
   on('pickup:take', (e) => pushIt(toastFor(e, 'take')));
-  on('box:expire', () => pushIt({ icon: 'nothing', text: 'The offer ran out' }));
-  on('pickup:lapse', () => pushIt({ icon: 'nothing', text: 'Left behind' }));
-  on('powerup:lapse', () => pushIt({ icon: 'nothing', text: 'Power-up lost' }));
+  on('box:expire', () => pushIt({ icon: 'nothing', text: 'A oferta expirou' }));
+  on('pickup:lapse', () => pushIt({ icon: 'nothing', text: 'Ficou para trás' }));
+  on('powerup:lapse', () => pushIt({ icon: 'nothing', text: 'Melhoria perdida' }));
   function ageToasts(dt) {
     clock += dt;
     if (!toasts.length) return;
@@ -266,9 +266,9 @@ export function createPanels(G, { addPanel, overlay, staged = false, query = new
   // ---- staging (ui=hud): frozen samples, so a shot shows them
   const ringStage = Number(query.get('ring'));
   if (sample) {
-    pushIt({ icon: 'ammo', text: '+36 rounds' }); pushIt({ icon: 'medkit', text: 'Medkit' });
+    pushIt({ icon: 'ammo', text: '+36 balas' }); pushIt({ icon: 'medkit', text: 'Kit médico' });
     const b = Number(query.get('banner'));
-    if (b > 0) { bBig.textContent = String(b); bSmall.textContent = query.get('boss') ? 'Boss round' : 'Round'; bannerEl.classList.add('on', 'still'); }
+    if (b > 0) { bBig.textContent = String(b); bSmall.textContent = query.get('boss') ? 'Rodada de chefe' : 'Rodada'; bannerEl.classList.add('on', 'still'); }
   }
 
   let acc = 1;

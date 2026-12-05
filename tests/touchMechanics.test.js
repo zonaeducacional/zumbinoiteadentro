@@ -363,10 +363,10 @@ describe('copy and the FIRE glyph', () => {
   it('the controls card says tap to shoot, hold with automatics, tap the left side to jump, drag to look', async () => {
     const { CONTROLS } = await import('../src/ui/format.js');
     const row = (id) => CONTROLS.find((c) => c.id === id).touch;
-    expect(row('fire')).toMatch(/^Tap; hold for automatics/);
-    expect(row('jump')).toMatch(/Tap left side/);
-    expect(row('look')).toBe('Drag right side');
-    expect(CONTROLS.find((c) => c.id === 'fire').key).toBe('Left click'); // keyboard column unchanged
+    expect(row('fire')).toMatch(/^Toque; segure nas automáticas/);
+    expect(row('jump')).toMatch(/Toque à esquerda/);
+    expect(row('look')).toBe('Arrastar lado direito');
+    expect(CONTROLS.find((c) => c.id === 'fire').key).toBe('Botão esquerdo'); // keyboard column unchanged
   });
 });
 

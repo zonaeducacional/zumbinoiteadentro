@@ -17,9 +17,9 @@ import { track } from '../core/analytics.js';
 const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const btn = (cls, text, onClick) => { const b = h('button', `gs-lk-btn${cls ? ` ${cls}` : ''}`, text); b.type = 'button'; if (onClick) b.addEventListener('click', onClick); return b; };
 
-export const ATTACHED_TEXT = 'Sent with it: game version, device type, graphics tier, round, area, weapon, frame rate, screen size and browser. Nothing else.';
-export const CONTACT_LABEL = 'How can we reach you? (optional — it will be visible in the report)';
-const KIND_OPTS = [['bug', 'Bug'], ['idea', 'Idea'], ['other', 'Other']];
+export const ATTACHED_TEXT = 'Enviado junto: versão do jogo, tipo de dispositivo, nível gráfico, rodada, área, arma, taxa de quadros, tamanho da tela e navegador. Nada mais.';
+export const CONTACT_LABEL = 'Como podemos falar com você? (opcional — ficará visível no relato)';
+const KIND_OPTS = [['bug', 'Erro'], ['idea', 'Ideia'], ['other', 'Outro']];
 
 export function createReport(G, { menus, client, links = [] }) {
   const S = { kind: 'bug', phase: 'form', where: 'title', backTo: 'title', sending: 0 };
@@ -29,16 +29,16 @@ export function createReport(G, { menus, client, links = [] }) {
   function build(col) {
     col.classList.add('gs-rp-col');
     const head = h('header', 'gs-head');
-    head.append(h('p', 'gs-eyebrow', 'Front desk'), h('h2', 'gs-h', 'Report a problem'));
+    head.append(h('p', 'gs-eyebrow', 'Atendimento'), h('h2', 'gs-h', 'Relatar um problema'));
 
     const form = h('form', 'gs-rp-form');
     form.noValidate = true;
-    form.setAttribute('aria-label', 'Report a problem');
+    form.setAttribute('aria-label', 'Relatar um problema');
     el.form = form;
 
     // kind: a radio group like the settings rows
     const kindRow = h('div', 'gs-rp-field gs-rp-kind');
-    const kindLabel = h('span', 'gs-rp-label', 'What is it?');
+    const kindLabel = h('span', 'gs-rp-label', 'O que é?');
     kindLabel.id = 'gs-rp-kind-l';
     const seg = h('div', 'gs-seg gs-rp-seg');
     seg.setAttribute('role', 'radiogroup');
@@ -64,13 +64,13 @@ export function createReport(G, { menus, client, links = [] }) {
 
     // message
     const msgRow = h('div', 'gs-rp-field gs-rp-msgrow');
-    const msgLabel = h('label', 'gs-rp-label', 'What happened?');
+    const msgLabel = h('label', 'gs-rp-label', 'O que aconteceu?');
     msgLabel.htmlFor = 'gs-rp-msg';
     el.msg = h('textarea', 'gs-rp-text');
     el.msg.id = 'gs-rp-msg';
     el.msg.rows = 5;
     el.msg.maxLength = MESSAGE_MAX + 200; // the count, not the browser, explains the limit
-    el.msg.placeholder = 'What you were doing, what you expected, what you saw.';
+    el.msg.placeholder = 'O que você estava fazendo, o que esperava e o que aconteceu.';
     el.msg.setAttribute('autocomplete', 'off');
     el.msg.setAttribute('enterkeyhint', 'enter');
     el.count = h('span', 'gs-rp-count');
@@ -96,7 +96,7 @@ export function createReport(G, { menus, client, links = [] }) {
     el.contact.setAttribute('autocapitalize', 'off');
     el.contact.setAttribute('autocorrect', 'off');
     el.contact.setAttribute('enterkeyhint', 'send');
-    el.contact.placeholder = 'Email, Discord, X…';
+    el.contact.placeholder = 'E-mail, Discord, X…';
     el.cErr = h('p', 'gs-rp-err');
     el.cErr.setAttribute('aria-live', 'polite');
     cRow.append(cLabel, el.contact, el.cErr);
@@ -110,9 +110,9 @@ export function createReport(G, { menus, client, links = [] }) {
     el.hp.setAttribute('aria-hidden', 'true');
 
     const attached = h('p', 'gs-rp-note', ATTACHED_TEXT);
-    el.send = btn('primary', 'Send');
+    el.send = btn('primary', 'Enviar');
     el.send.type = 'submit';
-    const cancel = btn('', 'Cancel', () => close());
+    const cancel = btn('', 'Cancelar', () => close());
     const btns = h('div', 'gs-rp-btns');
     el.status = h('p', 'gs-rp-status');
     el.status.setAttribute('role', 'status');
@@ -124,7 +124,7 @@ export function createReport(G, { menus, client, links = [] }) {
     el.done.hidden = true;
     el.doneText = h('p', 'gs-rp-sent', SENT_TEXT);
     el.doneText.setAttribute('role', 'status');
-    el.doneBtn = btn('primary', 'Done', () => close());
+    el.doneBtn = btn('primary', 'Concluir', () => close());
     el.done.append(el.doneText, el.doneBtn);
 
     col.append(head, form, el.done);
@@ -176,7 +176,7 @@ export function createReport(G, { menus, client, links = [] }) {
     el.done.hidden = !sent;
     const sending = S.phase === 'sending';
     el.send.disabled = sending;
-    el.send.textContent = sending ? 'Sending' : 'Send';
+    el.send.textContent = sending ? 'Enviando' : 'Enviar';
     el.msg.readOnly = sending;
     el.contact.readOnly = sending;
     if (sent) el.doneBtn.dataset.autofocus = '1';
@@ -200,7 +200,7 @@ export function createReport(G, { menus, client, links = [] }) {
     if (payloadBytes(payload) > BODY_MAX) { el.msgErr.textContent = fieldErrorText('message_bytes'); el.msg.focus(); return; }
     const id = ++S.sending;
     S.phase = 'sending';
-    setStatus('Sending…');
+    setStatus('Enviando…');
     sync();
     client.send(payload).then((r) => {
       if (id !== S.sending) return;
@@ -245,13 +245,13 @@ export function createReport(G, { menus, client, links = [] }) {
 
   // ---- entry points, hidden until reporting is confirmed on
   const entries = [];
-  const pauseRow = menus.addMenuRow && menus.addMenuRow('paused', { label: 'Report a problem', hint: 'Bug or idea', onClick: () => open('pause') });
+  const pauseRow = menus.addMenuRow && menus.addMenuRow('paused', { label: 'Relatar um problema', hint: 'Erro ou ideia', onClick: () => open('pause') });
   if (pauseRow) { pauseRow.classList.add('gs-rp-entry'); pauseRow.hidden = true; entries.push(pauseRow); }
   for (const { host, where } of links) {
     if (!host) continue;
     const dot = h('span', 'dot gs-rp-entry', '·');
     dot.setAttribute('aria-hidden', 'true');
-    const a = h('button', 'gs-lk-link gs-rp-link gs-rp-entry', 'Report a problem');
+    const a = h('button', 'gs-lk-link gs-rp-link gs-rp-entry', 'Relatar um problema');
     a.type = 'button';
     a.addEventListener('click', () => open(where));
     dot.hidden = true; a.hidden = true;

@@ -22,7 +22,7 @@ const TP = tuning.economy.powerups;
 const THROW = tuning.weapons.throwables.kinds;
 const ATTACH = tuning.weapons.attachments.kinds;
 
-const NOUN = { car: 'car', barrel: 'barrel', crate: 'crate', bin: 'bin', locker: 'locker', icebox: 'ice box', suitcase: 'suitcase', dresser: 'dresser', toolchest: 'tool chest' };
+const NOUN = { car: 'carro', barrel: 'barril', crate: 'caixote', bin: 'lixeira', locker: 'armário', icebox: 'caixa térmica', suitcase: 'mala', dresser: 'cômoda', toolchest: 'caixa de ferramentas' };
 
 export function bracketOf(round) {
   let col = 0;
@@ -80,7 +80,7 @@ export function createLoot({ searchables = [], emit = () => {}, economy, powerup
     pickups: [],
     interactables: searchables.map((s) => ({
       id: s.id, kind: 'search', search: s.id, pos: s.pos, radius: T.radius, cost: 0, zone: s.zone,
-      label: `Search ${NOUN[s.kind] || s.kind}`, hold: T.hold, prop: s.prop,
+      label: `Vasculhar ${NOUN[s.kind] || s.kind}`, hold: T.hold, prop: s.prop,
       enabled: () => !loot.searched.has(s.id),
     })),
 
@@ -252,7 +252,7 @@ export function createLoot({ searchables = [], emit = () => {}, economy, powerup
     const label = item === 'axe' ? tuning.weapons.melee.axe.name : WEAPONS[item].name;
     const pk = {
       id: `pickup-${nextPickup++}`, kind: 'pickup', item, pos: [at[0], at[1], at[2]], radius: T.radius,
-      cost: 0, label: `Take ${label}`, ttl: T.pickupTtl, enabled: () => true,
+      cost: 0, label: `Pegar ${label}`, ttl: T.pickupTtl, enabled: () => true,
     };
     loot.pickups.push(pk);
     const list = interactables();

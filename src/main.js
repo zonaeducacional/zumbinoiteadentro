@@ -63,10 +63,10 @@ function showRenderFailure() {
   el.style.cssText = 'position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;'
     + 'gap:14px;padding:24px;text-align:center;background:#05070a;color:#ece6d6;font:16px/1.5 Overpass,"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;';
   const h = document.createElement('div');
-  h.textContent = 'The game could not start its graphics';
+  h.textContent = 'O jogo não conseguiu iniciar os gráficos';
   h.style.cssText = 'font-size:22px;font-weight:600;color:#ff4a3d;';
   const d = document.createElement('div');
-  d.textContent = 'Something went wrong while setting up rendering. Reloading the page usually fixes it; if not, try a current version of Chrome with hardware acceleration turned on.';
+  d.textContent = 'Algo deu errado ao configurar a renderização. Recarregar a página geralmente resolve; se continuar, use uma versão atual do Chrome com aceleração de hardware ativada.';
   d.style.cssText = 'max-width:520px;color:#a3a49b;';
   el.append(h, d);
   document.body.appendChild(el);
@@ -179,7 +179,7 @@ async function boot() {
       await yieldToPage();
     }
   } catch (e) { pushError(`[boot] autoSelect: ${e && e.message}`); }
-  setBoot(1, 'ready');
+  setBoot(1, 'pronto');
   document.getElementById('boot')?.classList.add('done');
   window.__ready = true;
   watch.ready();
@@ -218,7 +218,7 @@ async function warmShaders(G, stage) {
     const s = await warm({
       onProgress: (w) => {
         watch.progress(w);
-        setBoot(MODULES_SHARE + (1 - MODULES_SHARE) * (w.total ? Math.min(1, w.ready / w.total) : 0), 'Preparing graphics');
+        setBoot(MODULES_SHARE + (1 - MODULES_SHARE) * (w.total ? Math.min(1, w.ready / w.total) : 0), 'Preparando gráficos');
       },
     });
     window.__warm = s;

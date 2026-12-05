@@ -1,7 +1,7 @@
 // The credit line: title screen and end screen, small, in the menus' mono type. The title also
 // carries the source link. Links open a new tab; text is set with textContent only.
-export const CREDIT = { lead: 'Built by Fable 5.2, prompted by ', name: 'Ethan', href: 'https://x.com/ethanplusai' };
-export const SOURCE = { text: 'Source on GitHub', href: 'https://github.com/ethanplusai/zombies' };
+export const CREDIT = { lead: 'Desenvolvido por Fable 5.2, idealizado por ', name: 'Ethan', href: 'https://x.com/ethanplusai' };
+export const SOURCE = { text: 'Código no GitHub', href: 'https://github.com/ethanplusai/zombies' };
 
 const link = (cls, text, href) => {
   const a = document.createElement('a');

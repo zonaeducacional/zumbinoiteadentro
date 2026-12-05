@@ -203,18 +203,18 @@ export function createBoardClient(api, { now = () => Date.now() } = {}) {
 
 export function errorText(r) {
   const e = r && r.error;
-  if (e === 'taken') return 'That tag is taken. Try another.';
+  if (e === 'taken') return 'Esse apelido já está em uso. Tente outro.';
   if (e === 'invalid_tag') {
-    if (r.reason === 'tag_length') return 'Use 3 to 16 characters.';
-    if (r.reason === 'tag_chars' || r.reason === 'tag_type') return 'Use letters, numbers, spaces, - or _.';
-    return 'That tag is not allowed. Try another.';
+    if (r.reason === 'tag_length') return 'Use de 3 a 16 caracteres.';
+    if (r.reason === 'tag_chars' || r.reason === 'tag_type') return 'Use letras, números, espaços, - ou _.';
+    return 'Esse apelido não é permitido. Tente outro.';
   }
-  if (e === 'rate_limited') return r.scope === 'global' ? 'A lot of new players right now. Try again in a few minutes.' : 'Too many tries. Wait a few minutes and try again.';
-  if (e === 'bad_recovery') return 'That tag and code do not match.';
-  if (e === 'bad_secret') return 'This tag moved to another device. Use your recovery code on the Leaderboard.';
-  if (e === 'not_found') return 'No player with that tag.';
-  if (e === 'offline' || e === 'server' || e === 'disabled') return 'Couldn’t reach the leaderboard. Try again.';
-  return 'Something went wrong. Try again.';
+  if (e === 'rate_limited') return r.scope === 'global' ? 'Muitos jogadores novos agora. Tente novamente em alguns minutos.' : 'Muitas tentativas. Aguarde alguns minutos e tente de novo.';
+  if (e === 'bad_recovery') return 'Esse apelido e o código não conferem.';
+  if (e === 'bad_secret') return 'Este apelido foi movido para outro dispositivo. Use seu código de recuperação no Placar.';
+  if (e === 'not_found') return 'Nenhum jogador encontrado com esse apelido.';
+  if (e === 'offline' || e === 'server' || e === 'disabled') return 'Não foi possível acessar o placar. Tente novamente.';
+  return 'Algo deu errado. Tente novamente.';
 }
 
 // ---------------------------------------------------------------- mock (board=mock)

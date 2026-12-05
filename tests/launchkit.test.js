@@ -339,18 +339,18 @@ describe('the mock API: offline stand-in with the server contract', () => {
 
 describe('errorText: inline copy for every failure', () => {
   it.each([
-    [{ error: 'taken' }, /taken/i], [{ error: 'invalid_tag', reason: 'tag_blocked' }, /not allowed/i], [{ error: 'invalid_tag', reason: 'tag_reserved' }, /not allowed/i],
-    [{ error: 'invalid_tag', reason: 'tag_length' }, /3.+16/], [{ error: 'invalid_tag', reason: 'tag_chars' }, /letters/i],
-    [{ error: 'rate_limited' }, /too many/i], [{ error: 'rate_limited', scope: 'global' }, /lot of new players/i], [{ error: 'offline' }, /couldn.t reach/i],
-    [{ error: 'server' }, /couldn.t reach/i], [{ error: 'bad_recovery' }, /match/i], [{ error: 'whatever' }, /.+/],
+    [{ error: 'taken' }, /já está em uso/i], [{ error: 'invalid_tag', reason: 'tag_blocked' }, /não é permitido/i], [{ error: 'invalid_tag', reason: 'tag_reserved' }, /não é permitido/i],
+    [{ error: 'invalid_tag', reason: 'tag_length' }, /3.+16/], [{ error: 'invalid_tag', reason: 'tag_chars' }, /letras/i],
+    [{ error: 'rate_limited' }, /muitas tentativas/i], [{ error: 'rate_limited', scope: 'global' }, /muitos jogadores novos/i], [{ error: 'offline' }, /não foi possível acessar/i],
+    [{ error: 'server' }, /não foi possível acessar/i], [{ error: 'bad_recovery' }, /não conferem/i], [{ error: 'whatever' }, /.+/],
   ])('%j', (r, re) => { expect(errorText(r)).toMatch(re); });
 });
 
 describe('share text and links', () => {
   it('writes the post with round and kills', () => {
-    expect(shareText({ round: 12, kills: 310 })).toBe('I survived to round 12 of Graveyard Shift — 310 kills. Can you beat it? zombies.ethanplus.ai @ethanplusai');
-    expect(shareText({ round: 1, kills: 1 })).toBe('I survived to round 1 of Graveyard Shift — 1 kill. Can you beat it? zombies.ethanplus.ai @ethanplusai');
-    expect(shareText({ round: 'x', kills: -2 })).toBe('I survived to round 1 of Graveyard Shift — 0 kills. Can you beat it? zombies.ethanplus.ai @ethanplusai');
+    expect(shareText({ round: 12, kills: 310 })).toBe('Sobrevivi até a rodada 12 em Graveyard Shift — 310 eliminações. Consegue superar? zombies.ethanplus.ai @ethanplusai');
+    expect(shareText({ round: 1, kills: 1 })).toBe('Sobrevivi até a rodada 1 em Graveyard Shift — 1 eliminação. Consegue superar? zombies.ethanplus.ai @ethanplusai');
+    expect(shareText({ round: 'x', kills: -2 })).toBe('Sobrevivi até a rodada 1 em Graveyard Shift — 0 eliminações. Consegue superar? zombies.ethanplus.ai @ethanplusai');
   });
   it('always shares the production URL', () => {
     expect(SHARE_URL).toBe('https://zombies.ethanplus.ai');

@@ -27,7 +27,7 @@ const leaderLine = (cls, left, right) => kids(h('div', cls), left, h('span', 'le
 // The controls card on its own (the Controls screen): two columns, keyboard and touch. CSS puts the active device's column first.
 function controlsCard() {
   const card = h('div', 'gs-card');
-  card.appendChild(h('p', 'gs-eyebrow', 'House rules'));
+  card.appendChild(h('p', 'gs-eyebrow', 'Regras da casa'));
   card.appendChild(controlsColumns());
   return card;
 }
@@ -53,16 +53,16 @@ export function createMenus(G, root, { settings, actions, sample }) {
   // ---- title ----
   {
     const col = screen('title', 'gs-title');
-    const exit = kids(h('p', 'gs-exit'), h('span', 'tab', 'Exit 114'), h('span', 'sub', 'Nightjar truck stop · Open all night'));
+    const exit = kids(h('p', 'gs-exit'), h('span', 'tab', 'Saída 114'), h('span', 'sub', 'Parada Noturna · Aberto a noite toda'));
     const mark = createWordmark({ tag: 'h1' });
-    const premise = h('p', 'gs-premise', 'One truck stop, ten guns, and a night that does not end.');
+    const premise = h('p', 'gs-premise', 'Um posto na estrada, dez armas e uma noite sem fim.');
     const list = h('nav', 'gs-list');
-    list.setAttribute('aria-label', 'Main menu');
+    list.setAttribute('aria-label', 'Menu principal');
     kids(list,
-      row('Play', 'Clock in', () => actions.play(), { auto: true }),
-      row('Settings', 'Picture · Controls · Sound', () => show('settings')));
+      row('Jogar', 'Bater o ponto', () => actions.play(), { auto: true }),
+      row('Configurações', 'Imagem · Controles · Som', () => show('settings')));
     if (fullscreenOk) {
-      list.appendChild(row('Full screen', 'Hides the browser bars', () => {
+      list.appendChild(row('Tela cheia', 'Oculta as barras do navegador', () => {
         try { const p = document.documentElement.requestFullscreen?.(); if (p && p.catch) p.catch(() => {}); } catch { /* refused: nothing to do */ }
       }));
     }
@@ -75,11 +75,11 @@ export function createMenus(G, root, { settings, actions, sample }) {
   {
     const col = screen('paused', 'gs-pause');
     const list = h('nav', 'gs-list');
-    list.setAttribute('aria-label', 'Pause menu');
+    list.setAttribute('aria-label', 'Menu de pausa');
     kids(list,
-      row('Resume', 'Back on shift', () => actions.resume(), { auto: true }),
-      row('Settings', 'Picture · Controls · Sound', () => show('settings')));
-    kids(col, heading('Shift paused', 'On break'), list);
+      row('Continuar', 'Voltar ao turno', () => actions.resume(), { auto: true }),
+      row('Configurações', 'Imagem · Controles · Som', () => show('settings')));
+    kids(col, heading('Turno pausado', 'No intervalo'), list);
     screens.paused.list = list;
     screens.paused.el.appendChild(kids(h('aside', 'gs-cardwrap'), createInfoPanel().el));
   }
@@ -89,17 +89,17 @@ export function createMenus(G, root, { settings, actions, sample }) {
   {
     const col = screen('dead', 'gs-dead');
     dead.num = h('div', 'gs-bignum', '0');
-    const numWrap = kids(h('div', 'gs-bigwrap'), h('p', 'gs-eyebrow', 'Round reached'), dead.num);
+    const numWrap = kids(h('div', 'gs-bigwrap'), h('p', 'gs-eyebrow', 'Rodada alcançada'), dead.num);
     dead.kills = h('span', 'v');
     dead.points = h('span', 'v');
     dead.best = h('span', 'v');
-    dead.tag = h('span', 'gs-newbest', 'New best');
+    dead.tag = h('span', 'gs-newbest', 'Novo recorde');
     const stats = h('div', 'gs-stats-list');
     kids(stats,
-      leaderLine('gs-stat', h('span', 'l', 'Kills'), dead.kills),
-      leaderLine('gs-stat', h('span', 'l', 'Points earned'), dead.points),
-      leaderLine('gs-stat', kids(h('span', 'l'), document.createTextNode('Best round')), kids(h('span', 'vw'), dead.tag, dead.best)));
-    kids(col, heading('Clocked out', 'Shift over'), numWrap, stats, kids(h('nav', 'gs-list'), row('Retry', 'Round 1 · 500 points', () => actions.retry(), { auto: true })));
+      leaderLine('gs-stat', h('span', 'l', 'Eliminações'), dead.kills),
+      leaderLine('gs-stat', h('span', 'l', 'Pontos ganhos'), dead.points),
+      leaderLine('gs-stat', kids(h('span', 'l'), document.createTextNode('Melhor rodada')), kids(h('span', 'vw'), dead.tag, dead.best)));
+    kids(col, heading('Ponto batido', 'Fim de turno'), numWrap, stats, kids(h('nav', 'gs-list'), row('Tentar de novo', 'Rodada 1 · 500 pontos', () => actions.retry(), { auto: true })));
   }
 
   // ---- settings ----
@@ -125,7 +125,7 @@ export function createMenus(G, root, { settings, actions, sample }) {
         b.addEventListener('click', () => {
           // a phone leaving Auto/Phone for a desktop tier: the second tap on the same row confirms
           if (guard && guard(cur(), o.v)) {
-            if (armed !== o.v) { armed = o.v; warn.textContent = `May run slowly on a phone. Tap ${o.label} again to use it.`; return; }
+            if (armed !== o.v) { armed = o.v; warn.textContent = `Pode ficar lento no celular. Toque em ${o.label} de novo para usar.`; return; }
           }
           armed = null; put(o.v); syncSettings();
         });
@@ -176,36 +176,36 @@ export function createMenus(G, root, { settings, actions, sample }) {
       rows.appendChild(leaderLine(`gs-set ${rowCls}`.trim(), h('span', 'l', label), kids(h('span', 'ctl'), input, out)));
     };
 
-    const { note: qNote, warn: qWarn } = segRow('quality', 'Quality', QUALITIES.map((q) => ({ v: q, label: QUALITY_LABELS[q], cls: q === 'mobile' ? 'gs-only-touch' : '' })), '',
+    const { note: qNote, warn: qWarn } = segRow('quality', 'Qualidade', QUALITIES.map((q) => ({ v: q, label: QUALITY_LABELS[q], cls: q === 'mobile' ? 'gs-only-touch' : '' })), '',
       (cur, next) => needsQualityConfirm(cur, next, G.input ? G.input.mode === 'touch' : !!(G.device && G.device.touch)));
-    segRow('resolution', 'Resolution', [{ v: 'auto', label: 'Auto' }, { v: 0.6, label: '60%' }, { v: 0.8, label: '80%' }, { v: 1, label: '100%' }]);
-    segRow('gore', 'Gore', GORE.map((g) => ({ v: g, label: g === 'full' ? 'Full' : 'Reduced' })));
-    slider('sens', 'Sensitivity', (v) => `${v.toFixed(2)}×`, 'gs-only-pointer');
-    slider('touchSens', 'Drag sensitivity', (v) => `${v.toFixed(2)}×`, 'gs-only-touch');
-    const af = segRow('autoFire', 'Auto-fire assist', [{ v: false, label: 'Off' }, { v: true, label: 'On' }], 'gs-only-touch');
-    syncers.push(() => { af.note.textContent = settings.autoFire ? 'Shoots when the crosshair is on one' : ''; });
-    segRow('assist', 'Aim assist', ASSIST_NAMES.map((n, i) => ({ v: i, label: n })), 'gs-only-touch');
-    segRow('lefty', 'Left-handed', [{ v: true, label: 'On' }, { v: false, label: 'Off' }], 'gs-only-touch');
-    slider('fov', 'Field of view', (v) => `${Math.round(v)}°`);
+    segRow('resolution', 'Resolução', [{ v: 'auto', label: 'Auto' }, { v: 0.6, label: '60%' }, { v: 0.8, label: '80%' }, { v: 1, label: '100%' }]);
+    segRow('gore', 'Violência gráfica', GORE.map((g) => ({ v: g, label: g === 'full' ? 'Completa' : 'Reduzida' })));
+    slider('sens', 'Sensibilidade', (v) => `${v.toFixed(2)}×`, 'gs-only-pointer');
+    slider('touchSens', 'Sensibilidade ao arrastar', (v) => `${v.toFixed(2)}×`, 'gs-only-touch');
+    const af = segRow('autoFire', 'Tiro automático', [{ v: false, label: 'Não' }, { v: true, label: 'Sim' }], 'gs-only-touch');
+    syncers.push(() => { af.note.textContent = settings.autoFire ? 'Atira quando a mira estiver em um zumbi' : ''; });
+    segRow('assist', 'Assistência de mira', ASSIST_NAMES.map((n, i) => ({ v: i, label: n })), 'gs-only-touch');
+    segRow('lefty', 'Canhoto', [{ v: true, label: 'Sim' }, { v: false, label: 'Não' }], 'gs-only-touch');
+    slider('fov', 'Campo de visão', (v) => `${Math.round(v)}°`);
     slider('volume', 'Volume', (v) => `${Math.round(v * 100)}%`);
 
     function syncSettings() {
       for (const f of syncers) f();
       for (const [k, s] of Object.entries(sliders)) { s.input.value = settings[k]; s.paint(); }
       const q = G.quality;
-      qWarn.textContent = 'Low, Medium and High may run slowly on phones.';
-      qNote.textContent = q && q.tier ? `Now: ${qualityLabel(q.tier, q.auto)}${settings.autoPending ? ' · Auto runs after this round' : ''}` : '';
+      qWarn.textContent = 'Baixo, Médio e Alto podem rodar devagar em celulares.';
+      qNote.textContent = q && q.tier ? `Atual: ${qualityLabel(q.tier, q.auto)}${settings.autoPending ? ' · Auto entra após esta rodada' : ''}` : '';
     }
     screens.settings.sync = () => { for (const r of resetters) r(); syncSettings(); };
-    kids(col, heading('Back office', 'Settings'), rows,
-      kids(h('nav', 'gs-list gs-back'), row('Back', '', () => show(backTo || 'title'), { small: true, auto: true })));
+    kids(col, heading('Escritório', 'Configurações'), rows,
+      kids(h('nav', 'gs-list gs-back'), row('Voltar', '', () => show(backTo || 'title'), { small: true, auto: true })));
   }
 
   // ---- controls (the card on its own; also what ui=controls stages) ----
   {
     const col = screen('controls', 'gs-controls');
-    kids(col, heading('House rules', 'Controls'), controlsCard(),
-      kids(h('nav', 'gs-list gs-back'), row('Back', '', () => show(backTo || 'title'), { small: true, auto: true })));
+    kids(col, heading('Regras da casa', 'Controles'), controlsCard(),
+      kids(h('nav', 'gs-list gs-back'), row('Voltar', '', () => show(backTo || 'title'), { small: true, auto: true })));
   }
 
   // A screen another module owns (the end screen replaces 'dead'): build(host, G) -> { update?(dt), show?() }.

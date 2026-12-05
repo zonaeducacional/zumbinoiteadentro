@@ -21,7 +21,7 @@ describe('mode()', () => {
     expect(mode({ ...base, state: 'paused' })).toBe('off');
     expect(mode({ ...base, state: 'dead' })).toBe('off');
   });
-  it('the words', () => expect(TURN_TEXT).toBe('Turn your phone sideways for a bigger view'));
+  it('the words', () => expect(TURN_TEXT).toBe('Gire o celular na horizontal para ampliar a visão'));
 });
 
 // A minimal DOM: just what orient.js touches.

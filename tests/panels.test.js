@@ -33,8 +33,8 @@ describe('plates, throwables, timers', () => {
   });
   it('throwables: the selected kind and what is carried', () => {
     expect(throwablesView({ throwables: { frag: 2, molotov: 0, decoy: 1 }, throwable: 'decoy' })).toEqual([
-      { kind: 'frag', name: 'Frag', count: 2, selected: false },
-      { kind: 'decoy', name: 'Decoy', count: 1, selected: true },
+      { kind: 'frag', name: 'Granada', count: 2, selected: false },
+      { kind: 'decoy', name: 'Isca', count: 1, selected: true },
     ]);
     expect(throwablesView({ throwables: { frag: 0, molotov: 0, decoy: 0 } })).toEqual([]);
     expect(throwablesView(undefined)).toEqual([]);
@@ -78,18 +78,18 @@ describe('search ring', () => {
 
 describe('toasts', () => {
   it('names every reward kind', () => {
-    expect(toastFor({ kind: 'nothing' }).text).toBe('Nothing here');
-    expect(toastFor({ kind: 'ammo', item: 'pistol', amount: 36 }).text).toBe('+36 rounds');
+    expect(toastFor({ kind: 'nothing' }).text).toBe('Nada aqui');
+    expect(toastFor({ kind: 'ammo', item: 'pistol', amount: 36 }).text).toBe('+36 balas');
     expect(toastFor({ kind: 'points', amount: 150 }).text).toBe('+150');
-    expect(toastFor({ kind: 'medkit', amount: 60 }).text).toBe('Medkit');
-    expect(toastFor({ kind: 'plate' }).text).toBe('Armour plate');
+    expect(toastFor({ kind: 'medkit', amount: 60 }).text).toBe('Kit médico');
+    expect(toastFor({ kind: 'plate' }).text).toBe('Placa de colete');
     expect(toastFor({ kind: 'throwable', item: 'molotov' }).text).toBe('Molotov');
-    expect(toastFor({ kind: 'attachment', item: 'sight' }).text).toBe('Sight');
-    expect(toastFor({ kind: 'powerup', item: 'oneTap', amount: 15 }).text).toBe('One-Tap · 15s');
-    expect(toastFor({ kind: 'weapon', item: 'axe' }).text).toBe('Fire axe');
+    expect(toastFor({ kind: 'attachment', item: 'sight' }).text).toBe('Mira');
+    expect(toastFor({ kind: 'powerup', item: 'oneTap', amount: 15 }).text).toBe('Tiro Fatal · 15s');
+    expect(toastFor({ kind: 'weapon', item: 'axe' }).text).toBe('Machado de incêndio');
     expect(toastFor({ kind: 'weapon', item: 'revolver' }).text).toMatch(/Marlow/);
     expect(toastFor(null)).toBeNull();
-    expect(toastFor({ kind: 'mystery' }).text).toBe('Found something');
+    expect(toastFor({ kind: 'mystery' }).text).toBe('Encontrou algo');
   });
   it('at most three stacked: a fourth drops the oldest', () => {
     let list = [];
@@ -97,15 +97,15 @@ describe('toasts', () => {
     expect(list.map((t) => t.text)).toEqual(['b', 'c', 'd']);
   });
   it('a pickup of a weapon says it is taken', () => {
-    expect(toastFor({ kind: 'weapon', item: 'axe' }, 'take').text).toBe('Fire axe taken');
+    expect(toastFor({ kind: 'weapon', item: 'axe' }, 'take').text).toBe('Pegou Machado de incêndio');
   });
 });
 
 describe('banner and compass', () => {
   it('round banner copy', () => {
-    expect(bannerFor('start', { n: 3, boss: false })).toEqual({ big: '3', small: 'Round' });
-    expect(bannerFor('start', { n: 5, boss: true })).toEqual({ big: '5', small: 'Boss round' });
-    expect(bannerFor('end', { n: 3 })).toEqual({ big: '3', small: 'Round cleared' });
+    expect(bannerFor('start', { n: 3, boss: false })).toEqual({ big: '3', small: 'Rodada' });
+    expect(bannerFor('start', { n: 5, boss: true })).toEqual({ big: '5', small: 'Rodada de chefe' });
+    expect(bannerFor('end', { n: 3 })).toEqual({ big: '3', small: 'Rodada concluída' });
   });
   it('compass: ahead is the middle, behind pins to an edge, near hides', () => {
     const p = { pos: [0, 0, 0], yaw: 0 };
@@ -121,8 +121,8 @@ describe('banner and compass', () => {
 
 describe('end screen rows', () => {
   it('renders the rows in the order given, dropping the big round numeral duplicate', () => {
-    const rows = summaryRows({ rows: [{ label: 'Round reached', value: '7' }, { label: 'Kills', value: '61' }, { label: 'Headshots', value: '12' }, { label: 'Time', value: '9:41' }] });
-    expect(rows.map((r) => r.label)).toEqual(['Kills', 'Headshots', 'Time']);
+    const rows = summaryRows({ rows: [{ label: 'Rodada alcançada', value: '7' }, { label: 'Eliminações', value: '61' }, { label: 'Tiros na cabeça', value: '12' }, { label: 'Tempo', value: '9:41' }] });
+    expect(rows.map((r) => r.label)).toEqual(['Eliminações', 'Tiros na cabeça', 'Tempo']);
     expect(rows[2].value).toBe('9:41');
   });
   it('other modules add rows without touching the UI', () => {

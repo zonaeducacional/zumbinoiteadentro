@@ -22,30 +22,30 @@ describe('loading screen tips', () => {
   it('quotes the tuning, not made-up numbers', () => {
     const e = tuning.economy, w = tuning.world;
     const text = all(false);
-    expect(text).toContain(`hit pays ${e.points.hit} points, a kill ${e.points.kill}, a headshot kill ${e.points.headshotKill}`);
-    expect(text).toContain(`Knife kills pay ${e.points.meleeKill}`);
-    expect(text).toContain(`weapon box is ${e.box.cost}`);
-    expect(text).toContain(`within ${e.box.offer} seconds`);
-    expect(text).toContain(`stronger for ${e.bench.cost}`);
-    expect(text).toContain(`diner is ${w.doors.d1}`);
-    expect(text).toContain(`${w.boards.repairPoints} points a board, up to ${w.boards.repairCapPerRound} a round`);
-    expect(text).toContain(`Pistol ammo is ${e.wallAmmo.cost}`);
-    expect(text).toContain(`Pistol ammo is ${e.crateAmmo.pistol}`);
-    expect(text).toMatch(/ammo crate .*fills whatever gun you're holding/);
-    expect(text).toContain(`for ${e.powerups.ttl} seconds`);
-    expect(text).toContain(`You can wear ${['zero', 'one', 'two', 'three', 'four'][tuning.touch.maxPlates]}`);
-    expect(text).toMatch(/can't shoot while you're sprinting/);
+    expect(text).toContain(`acerto rende ${e.points.hit} pontos, eliminação ${e.points.kill} e tiro na cabeça ${e.points.headshotKill}`);
+    expect(text).toContain(`com faca rendem ${e.points.meleeKill}`);
+    expect(text).toContain(`caixa de armas custa ${e.box.cost}`);
+    expect(text).toContain(`até ${e.box.offer} segundos`);
+    expect(text).toContain(`melhora qualquer arma por ${e.bench.cost}`);
+    expect(text).toContain(`lanchonete custa ${w.doors.d1}`);
+    expect(text).toContain(`${w.boards.repairPoints} pontos por tábua, até ${w.boards.repairCapPerRound} por rodada`);
+    expect(text).toContain(`Pistola custa ${e.wallAmmo.cost}`);
+    expect(text).toContain(`Pistola custa ${e.crateAmmo.pistol}`);
+    expect(text).toMatch(/caixa de munição .*recarrega sua arma/);
+    expect(text).toContain(`por ${e.powerups.ttl} segundos`);
+    expect(text).toContain(`equipar até ${['zero', 'uma', 'duas', 'três', 'quatro'][tuning.touch.maxPlates]}`);
+    expect(text).toMatch(/não dá para atirar enquanto corre/);
   });
 
   it('names keys on a keyboard and buttons on touch', () => {
-    expect(all(false)).toMatch(/press V/);
-    expect(all(false)).toMatch(/Hold F to search/);
-    expect(all(false)).toMatch(/Hold Shift/);
+    expect(all(false)).toMatch(/aperte V/);
+    expect(all(false)).toMatch(/Segure F para vasculhar/);
+    expect(all(false)).toMatch(/Segure Shift/);
     const touch = all(true);
-    expect(touch).not.toMatch(/\b(press V|Hold F|Shift)\b/);
-    expect(touch).toMatch(/Hold SEARCH/);
-    expect(touch).toMatch(/Hold REPAIR/);
-    expect(touch).toMatch(/Push the stick/);
+    expect(touch).not.toMatch(/\b(aperte V|Segure F|Shift)\b/);
+    expect(touch).toMatch(/Segure VASCULHAR/);
+    expect(touch).toMatch(/Segure CONSERTAR/);
+    expect(touch).toMatch(/Empurre o direcional/);
   });
 
   it('starts from the clock and walks every tip in turn', () => {
@@ -73,10 +73,10 @@ describe('loading screen build inputs', () => {
   it('index.html carries the link-preview meta and the hooks main.js and the build need', () => {
     const html = readFileSync(resolve(root, 'src/index.html'), 'utf8');
     for (const s of [
-      'property="og:image" content="https://zombies.ethanplus.ai/og.jpg"', 'property="og:image:width" content="1200"',
+      'property="og:image" content="https://zonaeducacional.github.io/zumbinoiteadentro/og.jpg"', 'property="og:image:width" content="1200"',
       'property="og:image:height" content="630"', 'name="twitter:card" content="summary_large_image"',
       'name="twitter:site" content="@ethanplusai"', 'name="twitter:creator" content="@ethanplusai"',
-      'property="og:url" content="https://zombies.ethanplus.ai/"', 'name="theme-color"', 'rel="icon" type="image/svg+xml" href="data:',
+      'property="og:url" content="https://zonaeducacional.github.io/zumbinoiteadentro/"', 'name="theme-color"', 'rel="icon" type="image/svg+xml" href="data:',
       'id="boot"', 'id="boot-bar"', 'id="boot-label"', '<!--LOADING_CSS-->', '<!--LOADING_JS-->', '<!--INLINE_JS-->',
     ]) expect(html).toContain(s);
   });

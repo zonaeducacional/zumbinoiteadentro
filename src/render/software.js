@@ -5,10 +5,10 @@
 export const SOFTWARE_RE = /swiftshader|basic render driver|microsoft basic render|llvmpipe|softpipe|software/i;
 export const isSoftwareRenderer = (name) => !!name && SOFTWARE_RE.test(String(name));
 
-export const SOFTWARE_TEXT = 'Your browser is drawing without your graphics card (hardware acceleration is off or unavailable). The game will load slowly and run poorly. Turn on hardware acceleration in your browser settings and reload.';
+export const SOFTWARE_TEXT = 'Seu navegador está renderizando sem a placa de vídeo (a aceleração de hardware está desativada ou indisponível). O jogo vai carregar devagar e ter baixo desempenho. Ative a aceleração de hardware nas configurações do navegador e recarregue a página.';
 export const SOFTWARE_HOWTO = [
-  'Chrome or Edge: Settings > System > turn on "Use graphics acceleration when available" (Chrome: "Use hardware acceleration when available"), then relaunch.',
-  'Firefox: Settings > General > Performance > untick "Use recommended performance settings", tick "Use hardware acceleration when available", then restart.',
+  'Chrome ou Edge: Configurações > Sistema > ative "Usar aceleração gráfica quando disponível" (Chrome: "Usar aceleração de hardware quando disponível") e reinicie o navegador.',
+  'Firefox: Configurações > Geral > Desempenho > desmarque "Usar as configurações de desempenho recomendadas", marque "Usar aceleração de hardware quando disponível" e reinicie.',
 ];
 
 // The renderer string of a WebGL context ('' when it cannot be read).

@@ -19,14 +19,14 @@ export const NOTE_MS = 10000;
 export const AFTER_READY_MS = 5000;
 export const BEAT_MS = 25;
 export const LOST_WAIT_MS = 3300; // a little after the renderer's own wait (renderer.js RESTORE_WAIT_MS)
-export const NOTE_TEXT = 'First load can take a minute or two on some PCs while graphics are prepared. It is much faster next time.';
+export const NOTE_TEXT = 'O primeiro carregamento pode levar um ou dois minutos em alguns computadores enquanto os gráficos são preparados. Da próxima vez será bem mais rápido.';
 const ERRORS_SHOWN = 6;
 const ERROR_CHARS = 600;
 const SHADER_ERROR_CHARS = 1500;
 
 export function warmLabel(s) {
-  if (!s || !s.total) return 'Preparing graphics';
-  return `Preparing graphics ${Math.min(s.ready, s.total)} / ${s.total}`;
+  if (!s || !s.total) return 'Preparando gráficos';
+  return `Preparando gráficos ${Math.min(s.ready, s.total)} / ${s.total}`;
 }
 
 // Longest gap between heartbeats, split at window.__ready: a gap belongs to the side it began on.
@@ -62,32 +62,32 @@ export function createStallMeter(t0, afterMs = AFTER_READY_MS) {
   };
 }
 
-const yesNo = (v) => (v === null || v === undefined ? 'unknown' : v ? 'yes' : 'no');
+const yesNo = (v) => (v === null || v === undefined ? 'desconhecido' : v ? 'sim' : 'não');
 const secs = (ms) => (ms / 1000).toFixed(1);
 
 // The text "Copy details" copies. `s`: { when, ua, gpu, parallel, colorFloat, stage, running, elapsedMs,
 // stages: [[name, ms]], programs: {ready, total, mode} | null, lost, restored, stall: {ms, stage} | null,
 // errors: [string], failed: [stage] }.
 export function buildDetails(s) {
-  const lines = ['Graveyard Shift: loading details'];
-  lines.push(`When: ${s.when || '?'}, ${secs(s.elapsedMs || 0)} s after the page opened`);
-  lines.push(`Browser: ${s.ua || 'unknown'}`);
-  lines.push(`Graphics: ${s.gpu || 'unknown'}`);
-  lines.push(`Software renderer: ${s.gpu ? (isSoftwareRenderer(s.gpu) ? 'yes' : 'no') : 'unknown'}`);
+  const lines = ['Graveyard Shift: detalhes do carregamento'];
+  lines.push(`Quando: ${s.when || '?'}, ${secs(s.elapsedMs || 0)} s após abrir a página`);
+  lines.push(`Navegador: ${s.ua || 'desconhecido'}`);
+  lines.push(`Gráficos: ${s.gpu || 'desconhecido'}`);
+  lines.push(`Renderizador por software: ${s.gpu ? (isSoftwareRenderer(s.gpu) ? 'sim' : 'não') : 'desconhecido'}`);
   lines.push(`KHR_parallel_shader_compile: ${yesNo(s.parallel)}   EXT_color_buffer_float: ${yesNo(s.colorFloat)}`);
-  lines.push(`Stage: ${s.stage || 'none'}${s.running ? ' (still running)' : ''}`);
-  if (s.stages && s.stages.length) lines.push(`Seconds per stage: ${s.stages.map(([n, ms]) => `${n} ${secs(ms)}`).join(', ')}`);
-  if (s.failed && s.failed.length) lines.push(`Stages that failed: ${s.failed.join(', ')}`);
+  lines.push(`Etapa: ${s.stage || 'nenhuma'}${s.running ? ' (ainda executando)' : ''}`);
+  if (s.stages && s.stages.length) lines.push(`Segundos por etapa: ${s.stages.map(([n, ms]) => `${n} ${secs(ms)}`).join(', ')}`);
+  if (s.failed && s.failed.length) lines.push(`Etapas que falharam: ${s.failed.join(', ')}`);
   if (s.programs && s.programs.total) {
-    const unit = s.programs.mode === 'sliced' ? 'draws' : 'programs';
-    lines.push(`Shaders ready: ${Math.min(s.programs.ready, s.programs.total)} / ${s.programs.total} ${unit} (${s.programs.mode || '?'})${s.programs.timedOut ? ', gave up waiting' : ''}`);
-  } else lines.push('Shaders ready: not started');
-  lines.push(`Context lost: ${s.lost ? 'yes' : 'no'}${s.restored ? ` (given back ${s.restored} time${s.restored === 1 ? '' : 's'})` : ''}`);
-  if (s.stall && s.stall.ms) lines.push(`Longest pause: ${secs(s.stall.ms)} s${s.stall.stage ? ` (${s.stall.stage})` : ''}`);
+    const unit = s.programs.mode === 'sliced' ? 'desenhos' : 'programas';
+    lines.push(`Shaders prontos: ${Math.min(s.programs.ready, s.programs.total)} / ${s.programs.total} ${unit} (${s.programs.mode || '?'})${s.programs.timedOut ? ', tempo esgotado' : ''}`);
+  } else lines.push('Shaders prontos: não iniciado');
+  lines.push(`Contexto perdido: ${s.lost ? 'sim' : 'não'}${s.restored ? ` (restaurado ${s.restored} ${s.restored === 1 ? 'vez' : 'vezes'})` : ''}`);
+  if (s.stall && s.stall.ms) lines.push(`Maior pausa: ${secs(s.stall.ms)} s${s.stall.stage ? ` (${s.stall.stage})` : ''}`);
   const errs = s.errors || [];
-  if (!errs.length) lines.push('Errors: none');
+  if (!errs.length) lines.push('Erros: nenhum');
   else {
-    lines.push(`Errors (${errs.length}${errs.length > ERRORS_SHOWN ? `, first ${ERRORS_SHOWN}` : ''}):`);
+    lines.push(`Erros (${errs.length}${errs.length > ERRORS_SHOWN ? `, primeiros ${ERRORS_SHOWN}` : ''}):`);
     for (const e of errs.slice(0, ERRORS_SHOWN)) {
       const one = String(e).replace(/\s*\n\s*/g, ' | ');
       lines.push(`- ${one.slice(0, one.startsWith('[shader]') || one.includes('[shader]') ? SHADER_ERROR_CHARS : ERROR_CHARS)}`);
@@ -160,8 +160,8 @@ export function createBootWatch({ win = window, doc = document, now = () => perf
   function copyText(text, button) {
     const done = (ok) => {
       if (!button) return;
-      button.textContent = ok ? 'Copied' : 'Select the text below and copy it';
-      win.setTimeout(() => { button.textContent = 'Copy details'; }, 2500);
+      button.textContent = ok ? 'Copiado' : 'Selecione o texto abaixo e copie';
+      win.setTimeout(() => { button.textContent = 'Copiar detalhes'; }, 2500);
     };
     const fallback = () => {
       try {
@@ -189,17 +189,17 @@ export function createBootWatch({ win = window, doc = document, now = () => perf
     const pre = el('pre', 'gs-bw-details');
     pre.hidden = true;
     if (withReload) {
-      const r = el('button', 'gs-bw-btn gs-bw-primary', 'Reload');
+      const r = el('button', 'gs-bw-btn gs-bw-primary', 'Recarregar');
       r.type = 'button';
       r.addEventListener('click', () => win.location.reload());
       row.append(r);
     }
-    const copy = el('button', 'gs-bw-btn', 'Copy details');
+    const copy = el('button', 'gs-bw-btn', 'Copiar detalhes');
     copy.type = 'button';
     copy.addEventListener('click', () => { const text = details(); pre.textContent = text; pre.hidden = false; copyText(text, copy); });
-    const show = el('button', 'gs-bw-btn gs-bw-quiet', 'Show details');
+    const show = el('button', 'gs-bw-btn gs-bw-quiet', 'Mostrar detalhes');
     show.type = 'button';
-    show.addEventListener('click', () => { pre.textContent = details(); pre.hidden = !pre.hidden; show.textContent = pre.hidden ? 'Show details' : 'Hide details'; });
+    show.addEventListener('click', () => { pre.textContent = details(); pre.hidden = !pre.hidden; show.textContent = pre.hidden ? 'Mostrar detalhes' : 'Ocultar detalhes'; });
     row.append(copy, show);
     return [row, pre];
   }
@@ -254,7 +254,7 @@ export function createBootWatch({ win = window, doc = document, now = () => perf
     boxLive = live ? p : null;
     const [row, pre] = detailsBlock(false);
     if (dismiss) {
-      const x = el('button', 'gs-bw-btn gs-bw-quiet', 'Dismiss');
+      const x = el('button', 'gs-bw-btn gs-bw-quiet', 'Fechar');
       x.type = 'button';
       x.addEventListener('click', () => { if (box) box.remove(); box = null; });
       row.append(x);
@@ -265,8 +265,8 @@ export function createBootWatch({ win = window, doc = document, now = () => perf
   }
   const slowText = () => {
     const sec = Math.round((now() - t0) / 1000);
-    const what = S.stage === 'shaders' || S.stage === 'shaders (tier)' ? warmLabel(S.programs) : `Loading: ${S.stage || 'starting'}`;
-    return `${what}. ${sec} s so far. The game keeps loading; if it stays stuck, copy the details below for a bug report.`;
+    const what = S.stage === 'shaders' || S.stage === 'shaders (tier)' ? warmLabel(S.programs) : `Carregando: ${S.stage || 'iniciando'}`;
+    return `${what}. ${sec} s até agora. O jogo continua carregando; se travar, copie os detalhes abaixo para relatar o erro.`;
   };
   const liveTick = win.setInterval(() => { if (boxLive && box && boxKind === 'slow') boxLive.textContent = slowText(); if (S.ready) win.clearInterval(liveTick); }, 1000);
 
@@ -289,7 +289,7 @@ export function createBootWatch({ win = window, doc = document, now = () => perf
 
   later(() => {
     if (S.ready || S.fatal) return;
-    showBox('slow', 'Still loading', slowText(), { live: slowText });
+    showBox('slow', 'Ainda carregando', slowText(), { live: slowText });
     logDetails('still loading');
     const again = () => { if (S.ready || S.fatal) return; logDetails('still loading'); later(again, LOG_EVERY_MS); };
     later(again, LOG_EVERY_MS);
@@ -308,7 +308,7 @@ export function createBootWatch({ win = window, doc = document, now = () => perf
     fail(name, err) {
       S.failed.push(name);
       const msg = err && err.message ? err.message : String(err);
-      showBox('stage', 'Part of the game failed to start', `${name}: ${msg}. The game may not work properly. Reloading usually fixes it.`, { dismiss: true });
+      showBox('stage', 'Parte do jogo falhou ao iniciar', `${name}: ${msg}. O jogo pode não funcionar corretamente. Recarregar a página geralmente resolve.`, { dismiss: true });
     },
     // the renderer is up: read the device once and watch its canvas for a lost context
     attach(renderer) {
@@ -324,7 +324,7 @@ export function createBootWatch({ win = window, doc = document, now = () => perf
         if (S.ready) return;
         later(() => {
           if (!S.lost || S.ready) return;
-          showFailure('Graphics context lost', 'The browser took the graphics device away while the game was loading. Reload to try again.');
+          showFailure('Contexto gráfico perdido', 'O navegador retirou o dispositivo gráfico enquanto o jogo carregava. Recarregue para tentar novamente.');
         }, LOST_WAIT_MS);
       });
       canvas.addEventListener('webglcontextrestored', () => {
@@ -368,7 +368,7 @@ export function createBootWatch({ win = window, doc = document, now = () => perf
     },
     fatal(err) {
       S.fatal = err || true;
-      showFailure('The game could not finish loading', 'Something went wrong while the game was starting. Reloading usually fixes it; if not, copy the details for a bug report.');
+      showFailure('Não foi possível terminar de carregar o jogo', 'Algo deu errado ao iniciar o jogo. Recarregar a página geralmente resolve; se continuar, copie os detalhes para relatar o erro.');
     },
     details,
   };

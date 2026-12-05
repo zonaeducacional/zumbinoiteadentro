@@ -12,7 +12,7 @@ const count = (v, min) => (Number.isFinite(Number(v)) ? Math.max(min, Math.floor
 export function shareText({ round, kills } = {}) {
   const n = count(round, 1);
   const k = count(kills, 0);
-  return `I survived to round ${n} of Graveyard Shift — ${k} ${k === 1 ? 'kill' : 'kills'}. Can you beat it? zombies.ethanplus.ai @ethanplusai`;
+  return `Sobrevivi até a rodada ${n} em Graveyard Shift — ${k} ${k === 1 ? 'eliminação' : 'eliminações'}. Consegue superar? zombies.ethanplus.ai @ethanplusai`;
 }
 export const shareUrl = () => SHARE_URL;
 export const intentHref = (run) => `${INTENT}?text=${encodeURIComponent(shareText(run))}&url=${encodeURIComponent(SHARE_URL)}`;
@@ -24,18 +24,18 @@ const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) 
 export function createShareBar(G, { where }) {
   let run = null;
   const bar = h('div', 'gs-lk-share');
-  const share = h('a', 'gs-lk-btn primary', 'Share');
+  const share = h('a', 'gs-lk-btn primary', 'Compartilhar');
   share.target = '_blank';
   share.rel = 'noopener';
   share.href = intentHref({});
-  const copy = h('button', 'gs-lk-btn', 'Copy');
+  const copy = h('button', 'gs-lk-btn', 'Copiar');
   copy.type = 'button';
   const note = h('span', 'gs-lk-sharenote');
   note.setAttribute('aria-live', 'polite');
   const field = h('input', 'gs-lk-copyfield');
   field.readOnly = true;
   field.hidden = true;
-  field.setAttribute('aria-label', 'Post text');
+  field.setAttribute('aria-label', 'Texto da publicação');
   bar.append(share, copy, note, field);
 
   const native = () => {
@@ -61,7 +61,7 @@ export function createShareBar(G, { where }) {
     field.value = text;
     let ok = false;
     try { field.focus({ preventScroll: true }); field.select(); ok = document.execCommand && document.execCommand('copy'); } catch { ok = false; }
-    note.textContent = ok ? 'Copied' : 'Select and copy';
+    note.textContent = ok ? 'Copiado' : 'Selecione e copie';
   };
   copy.addEventListener('click', () => {
     const text = copyText(run || {});
@@ -69,7 +69,7 @@ export function createShareBar(G, { where }) {
     try {
       const p = navigator.clipboard && navigator.clipboard.writeText(text);
       if (!p || !p.then) { fallback(text); return; }
-      p.then(() => { field.hidden = true; note.textContent = 'Copied'; }, () => fallback(text));
+      p.then(() => { field.hidden = true; note.textContent = 'Copiado'; }, () => fallback(text));
     } catch { fallback(text); }
   });
 

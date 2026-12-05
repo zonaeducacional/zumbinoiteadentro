@@ -160,19 +160,19 @@ export function createReportClient(api) {
 
 // ---------------------------------------------------------------- copy
 
-export const SENT_TEXT = 'Thanks — report sent.';
+export const SENT_TEXT = 'Valeu — relato enviado.';
 export function reportErrorText(r) {
   const e = r && r.error;
-  if (e === 'rate_limited') return 'You’ve sent a few already. Try again later.';
+  if (e === 'rate_limited') return 'Você já enviou vários relatos recentemente. Tente mais tarde.';
   if (e === 'invalid_report' || e === 'too_large') return fieldErrorText(r.reason || 'message_short');
-  return 'Couldn’t send it. Check your connection and try again.';
+  return 'Não foi possível enviar. Verifique sua conexão e tente novamente.';
 }
 export function fieldErrorText(reason) {
-  if (reason === 'message_short') return `Write at least ${MESSAGE_MIN} characters.`;
-  if (reason === 'message_long') return `Keep it under ${MESSAGE_MAX} characters.`;
-  if (reason === 'message_letters') return 'Describe it in a few words.';
-  if (reason === 'message_bytes' || reason === undefined) return 'That’s too long to send. Shorten it a little.';
-  if (reason === 'contact_long' || reason === 'contact_type') return `Keep this under ${CONTACT_MAX} characters.`;
-  if (reason === 'kind') return 'Pick Bug, Idea or Other.';
-  return 'Check the form and try again.';
+  if (reason === 'message_short') return `Escreva pelo menos ${MESSAGE_MIN} caracteres.`;
+  if (reason === 'message_long') return `Mantenha abaixo de ${MESSAGE_MAX} caracteres.`;
+  if (reason === 'message_letters') return 'Descreva com algumas palavras.';
+  if (reason === 'message_bytes' || reason === undefined) return 'Texto longo demais para enviar. Encurte um pouco.';
+  if (reason === 'contact_long' || reason === 'contact_type') return `Mantenha abaixo de ${CONTACT_MAX} caracteres.`;
+  if (reason === 'kind') return 'Escolha Erro, Ideia ou Outro.';
+  return 'Confira o formulário e tente novamente.';
 }

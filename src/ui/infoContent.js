@@ -6,89 +6,89 @@ import { formatPoints, CONTROLS } from './format.js';
 import { crateAmmoPrice } from '../game/purchases.js';
 
 // The use key as the Controls tab shows it: keyboard, then touch.
-const useKeys = () => { const c = CONTROLS.find((x) => x.id === 'interact'); return `${c.key} on a keyboard, ${c.touch} on touch`; };
+const useKeys = () => { const c = CONTROLS.find((x) => x.id === 'interact'); return `${c.key} no teclado, ${c.touch} no toque`; };
 
 const pts = formatPoints;
 const pct = (x) => `${Math.round(x * 100)}%`;
-const secs = (n) => `${n} second${n === 1 ? '' : 's'}`;
+const secs = (n) => `${n} segundo${n === 1 ? '' : 's'}`;
 
 export const TABS = [
-  { id: 'controls', label: 'Controls' },
-  { id: 'how', label: 'How it works' },
-  { id: 'perks', label: 'Perks' },
-  { id: 'weapons', label: 'Weapons' },
+  { id: 'controls', label: 'Controles' },
+  { id: 'how', label: 'Como funciona' },
+  { id: 'perks', label: 'Vantagens' },
+  { id: 'weapons', label: 'Armas' },
 ];
 
 // ---- perks: one line each on what the machine does, keyed by machine id ----
 export const PERK_TEXT = {
-  secondHelping: (T) => `Raises your health from ${T.player.health} to ${T.economy.machines.secondHelping.maxHealth}.`,
-  shortOrder: (T) => `Reloads take ${pct(1 - T.economy.machines.shortOrder.reloadScale)} less time.`,
-  longHaul: (T) => `You walk and sprint ${pct(T.economy.machines.longHaul.speed - 1)} faster.`,
+  secondHelping: (T) => `Aumenta sua vida máxima de ${T.player.health} para ${T.economy.machines.secondHelping.maxHealth}.`,
+  shortOrder: (T) => `Recargas levam ${pct(1 - T.economy.machines.shortOrder.reloadScale)} menos tempo.`,
+  longHaul: (T) => `Você anda e corre ${pct(T.economy.machines.longHaul.speed - 1)} mais rápido.`,
   jumpStart: (T) => {
     const J = T.economy.machines.jumpStart;
-    return `A killing hit leaves you on ${J.health} health instead, safe for ${secs(J.invuln)}, and throws back zombies within ${J.radius} m. It is used up when it saves you. Buying it again costs ${pts(J.step)} more each time.`;
+    return `Um golpe fatal deixa você com ${J.health} de vida, imune por ${secs(J.invuln)}, e empurra os zumbis num raio de ${J.radius} m. É consumido ao salvar você e custa ${pts(J.step)} a mais cada vez que comprar de novo.`;
   },
 };
 
 // ---- power-ups: what each drop does, keyed by power-up id ----
 export const POWERUP_TEXT = {
-  resupply: () => 'Refills all your ammo and grenades.',
-  oneTap: (T) => `Every hit kills for ${secs(T.economy.powerups.seconds.oneTap)}.`,
-  doubleTime: (T) => `Points count double for ${secs(T.economy.powerups.seconds.doubleTime)}.`,
-  flashover: (T) => `Burns the zombies on the map. Most die at once, a brute loses ${pct(T.economy.powerups.bruteShare)} of its health. You get ${pts(T.economy.powerups.flashoverPoints)} points.`,
+  resupply: () => 'Recarrega toda a sua munição e granadas.',
+  oneTap: (T) => `Todo tiro elimina na hora por ${secs(T.economy.powerups.seconds.oneTap)}.`,
+  doubleTime: (T) => `Pontos contam em dobro por ${secs(T.economy.powerups.seconds.doubleTime)}.`,
+  flashover: (T) => `Queima os zumbis no mapa. A maioria morre na hora; um brutamontes perde ${pct(T.economy.powerups.bruteShare)} da vida. Você ganha ${pts(T.economy.powerups.flashoverPoints)} pontos.`,
 };
 
 // ---- weapons: a one-line character per weapon id, and a heading per class ----
 export const WEAPON_TEXT = {
-  pistol: () => 'Your starting gun. Light and accurate.',
-  revolver: () => 'Six heavy shots. Slow to fire, slow to reload.',
-  pump: () => 'Wide blast, brutal up close, weak at range. Reloads one shell at a time.',
-  autoShotgun: () => 'A shotgun that fires fast. Burns through shells.',
-  smg: () => 'Fast and easy to hold on target. Strong up close.',
-  rifle: () => 'Full auto with reach and a steady aim.',
-  battleRifle: () => 'One shot at a time, each one heavy. Long range.',
-  lmg: (T) => `A huge belt and steady fire. Slow to reload, and you move ${pct(1 - T.weapons.table.lmg.moveScale)} slower.`,
-  jumper: (T) => `Each hit arcs on to ${T.weapons.table.jumper.special.extra} more zombies close by.`,
-  flare: () => 'Lobbed. Bursts into a fire that burns zombies standing in it.',
+  pistol: () => 'Sua arma inicial. Leve e precisa.',
+  revolver: () => 'Seis tiros pesados. Lento para atirar e recarregar.',
+  pump: () => 'Disparo amplo, brutal de perto e fraco de longe. Recarrega um cartucho por vez.',
+  autoShotgun: () => 'Uma espingarda que dispara rápido. Consome cartuchos depressa.',
+  smg: () => 'Rápida e fácil de manter no alvo. Forte de perto.',
+  rifle: () => 'Automático com bom alcance e mira firme.',
+  battleRifle: () => 'Um tiro por vez, cada um bem pesado. Longo alcance.',
+  lmg: (T) => `Fita enorme e fogo contínuo. Lenta para recarregar, e você se move ${pct(1 - T.weapons.table.lmg.moveScale)} mais devagar.`,
+  jumper: (T) => `Cada acerto salta em arco para mais ${T.weapons.table.jumper.special.extra} zumbis próximos.`,
+  flare: () => 'Lançado em arco. Explode em chamas que queimam os zumbis na área.',
 };
 export const CLASS_LABELS = {
-  pistol: 'Pistols', revolver: 'Revolvers', shotgun: 'Shotguns', smg: 'SMGs', rifle: 'Rifles', lmg: 'Machine guns', special: 'Specials',
+  pistol: 'Pistolas', revolver: 'Revólveres', shotgun: 'Espingardas', smg: 'Submetralhadoras', rifle: 'Fuzis', lmg: 'Metralhadoras', special: 'Especiais',
 };
 const CLASS_ORDER = Object.keys(CLASS_LABELS);
 
 // ---- the ammo crate: every price comes from crateAmmoPrice (src/game/purchases.js) ----
 // The crate refills the gun in your hand, at that gun's price. An upgraded gun pays crateUpgraded.scale times it, up to crateUpgraded.max.
-const WORDS = { 2: 'twice', 3: 'three times', 4: 'four times' };
+const WORDS = { 2: 'duas vezes', 3: 'três vezes', 4: 'quatro vezes' };
 export const crateStock = (T = defaultTuning) => T.weapons.ids.map((id) => crateAmmoPrice(id, false));
 export function crateText(T = defaultTuning) {
   const stock = crateStock(T);
   const lo = Math.min(...stock), hi = Math.max(...stock);
   const U = T.economy.crateUpgraded;
-  let t = `The ammo crate refills the gun in your hand. Each gun has its own price, ${lo === hi ? pts(lo) : `${pts(lo)} to ${pts(hi)}`} points.`;
-  if (U) t += ` Once upgraded it costs ${WORDS[U.scale] || `${U.scale} times`} that, up to ${pts(U.max)}.`;
+  let t = `A caixa de munição recarrega a arma em suas mãos. Cada arma tem seu próprio preço, de ${lo === hi ? pts(lo) : `${pts(lo)} a ${pts(hi)}`} pontos.`;
+  if (U) t += ` Depois de melhorada, custa ${WORDS[U.scale] || `${U.scale} vezes`} esse valor, até ${pts(U.max)}.`;
   return t;
 }
 
 // ---- how it works ----
 // Each entry builds its sentence from the tables; one that needs a table the game no longer has is dropped.
 const HOW = [
-  { id: 'points', title: 'Points', text: (T) => `A hit pays ${pts(T.economy.points.hit)}. A kill pays ${pts(T.economy.points.kill)}, a headshot kill ${pts(T.economy.points.headshotKill)}, a melee kill ${pts(T.economy.points.meleeKill)}. Spend them on everything below.` },
-  { id: 'doors', title: 'Doors', text: (T) => {
+  { id: 'points', title: 'Pontos', text: (T) => `Um acerto rende ${pts(T.economy.points.hit)}. Uma eliminação rende ${pts(T.economy.points.kill)}, na cabeça ${pts(T.economy.points.headshotKill)} e corpo a corpo ${pts(T.economy.points.meleeKill)}. Gaste tudo no que está abaixo.` },
+  { id: 'doors', title: 'Portas', text: (T) => {
     const v = Object.values(T.world.doors);
-    return `Buy a door to open the next area. They cost ${pts(Math.min(...v))} to ${pts(Math.max(...v))}.`;
+    return `Compre uma porta para abrir a próxima área. Elas custam de ${pts(Math.min(...v))} a ${pts(Math.max(...v))}.`;
   } },
-  { id: 'power', title: 'Power', text: () => 'Find the power switch and turn it on. It is free. Perks and the upgrade bench do nothing without it.' },
-  { id: 'wall', title: 'Wall weapons', text: () => 'Buy a gun from the wall. Stand at one you own to buy its ammo, which costs less.' },
-  { id: 'box', title: 'Weapon box', text: (T) => `${pts(T.economy.box.cost)} points for a random gun you are not carrying. Take it within ${secs(T.economy.box.offer)} or it is gone. The box moves after a few uses. It works without power.` },
-  { id: 'crate', title: 'Ammo crate', text: (T) => crateText(T) },
-  { id: 'upgrade', title: 'Upgrading', text: (T) => `Take a gun to the upgrade bench${T.economy.bench ? ` for ${pts(T.economy.bench.cost)} points` : ''}. It hits harder and holds more. Needs power.` },
-  { id: 'armour', title: 'Armour', text: (T) => `Each plate soaks ${T.touch.plate} damage. You can carry ${T.touch.maxPlates}.` },
-  { id: 'search', title: 'Searching', text: (T) => `Hold the use button (${useKeys()}) at a car, barrel, bin, crate, locker, dresser, suitcase or other container for ${T.loot.hold} seconds. Each can be searched once per game and gives a random find: ammo, points, health, armour, a grenade, an attachment, a power-up or a rare gun, or nothing.` },
-  { id: 'pierce', title: 'Through the line', text: () => 'Bullets pass through zombies standing in a line, weaker each time. Only the first one pays hit points.' },
-  { id: 'swipe', title: 'Running past', text: () => 'Zombies can hit you as you run past them.' },
-  { id: 'boards', title: 'Windows', text: (T) => `Zombies tear boards off windows to get in. Put them back for ${T.world.boards.repairPoints} points each.` },
-  { id: 'drops', title: 'Power-up drops', text: () => 'Kills sometimes drop a power-up. Walk over it before it fades.', list: true },
-  { id: 'rounds', title: 'Rounds', text: (T) => `Every round brings more zombies, and tougher kinds turn up as you go. You get ${secs(T.round.lull)} to breathe between rounds.` },
+  { id: 'power', title: 'Energia', text: () => 'Encontre a chave de energia e ligue-a. É de graça. As máquinas de vantagem e a bancada de melhoria não funcionam sem ela.' },
+  { id: 'wall', title: 'Armas na parede', text: () => 'Compre uma arma na parede. Fique perto de uma que você já possui para comprar munição mais barata.' },
+  { id: 'box', title: 'Caixa de armas', text: (T) => `${pts(T.economy.box.cost)} pontos por uma arma aleatória que você não está carregando. Pegue em até ${secs(T.economy.box.offer)} ou ela some. A caixa muda de lugar após alguns usos. Funciona sem energia.` },
+  { id: 'crate', title: 'Caixa de munição', text: (T) => crateText(T) },
+  { id: 'upgrade', title: 'Melhorias', text: (T) => `Leve uma arma até a bancada de melhoria${T.economy.bench ? ` por ${pts(T.economy.bench.cost)} pontos` : ''}. Ela causa mais dano e carrega mais munição. Precisa de energia.` },
+  { id: 'armour', title: 'Colete', text: (T) => `Cada placa absorve ${T.touch.plate} de dano. Você pode carregar até ${T.touch.maxPlates}.` },
+  { id: 'search', title: 'Vasculhar', text: (T) => `Segure o botão de usar (${useKeys()}) perto de um carro, barril, lixeira, caixote, armário, cômoda, mala ou outro recipiente por ${T.loot.hold} segundos. Cada um pode ser vasculhado uma vez por partida e traz uma recompensa aleatória: munição, pontos, vida, colete, granada, acessório, melhoria, arma rara ou nada.` },
+  { id: 'pierce', title: 'Através da fila', text: () => 'As balas atravessam zumbis em fila, perdendo força a cada corpo. Só o primeiro rende pontos de acerto.' },
+  { id: 'swipe', title: 'Passando perto', text: () => 'Zumbis podem acertar você se passar colado neles correndo.' },
+  { id: 'boards', title: 'Janelas', text: (T) => `Zumbis arrancam tábuas das janelas para entrar. Pregue-as de volta por ${T.world.boards.repairPoints} pontos cada.` },
+  { id: 'drops', title: 'Melhorias temporárias', text: () => 'Eliminações às vezes derrubam uma melhoria. Passe por cima antes que desapareça.', list: true },
+  { id: 'rounds', title: 'Rodadas', text: (T) => `Cada rodada traz mais zumbis, e tipos mais fortes aparecem conforme você avança. Você tem ${secs(T.round.lull)} de respiro entre as rodadas.` },
 ];
 
 // ---- build ----
@@ -118,10 +118,10 @@ export function perkItems(T = defaultTuning) {
 // Where a weapon comes from, as short labels: the start, the wall (with its price), the box, a rare find in a search.
 export function weaponSources(d, T = defaultTuning) {
   const s = [];
-  if (d.wall && d.wall.cost == null) s.push({ kind: 'start', text: 'Start' });
-  else if (d.wall && d.wall.cost > 0) s.push({ kind: 'wall', text: `Wall ${pts(d.wall.cost)}` });
-  if (d.box > 0) s.push({ kind: 'box', text: 'Box' });
-  if (T.loot.weapons.includes(d.id)) s.push({ kind: 'find', text: 'Rare find' });
+  if (d.wall && d.wall.cost == null) s.push({ kind: 'start', text: 'Inicial' });
+  else if (d.wall && d.wall.cost > 0) s.push({ kind: 'wall', text: `Parede ${pts(d.wall.cost)}` });
+  if (d.box > 0) s.push({ kind: 'box', text: 'Caixa' });
+  if (T.loot.weapons.includes(d.id)) s.push({ kind: 'find', text: 'Achado raro' });
   return s;
 }
 
@@ -129,9 +129,9 @@ export function weaponSources(d, T = defaultTuning) {
 // table's highest, so a 40 and a 140 are both readable beside a 600; the number is printed next to it.
 export function weaponStats(d) {
   return {
-    damage: { label: 'Damage', value: d.damage * d.pellets, text: d.pellets > 1 ? `${d.damage}×${d.pellets}` : String(d.damage) },
-    rate: { label: 'Fire rate', value: d.rpm, text: String(d.rpm) },
-    mag: { label: 'Magazine', value: d.mag, text: String(d.mag) },
+    damage: { label: 'Dano', value: d.damage * d.pellets, text: d.pellets > 1 ? `${d.damage}×${d.pellets}` : String(d.damage) },
+    rate: { label: 'Cadência', value: d.rpm, text: String(d.rpm) },
+    mag: { label: 'Carregador', value: d.mag, text: String(d.mag) },
   };
 }
 

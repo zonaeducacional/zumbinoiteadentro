@@ -497,10 +497,10 @@ export function makeInteractables(state) {
   return [
     ...L.interactables,
     ...state.doors.map((d) => ({ id: `door-${d.id}`, kind: 'door', door: d.id, pos: d.pos, radius: 2, cost: d.cost, label: d.label, zone: d.a, zones: [d.a, d.b], enabled: () => !d.open })),
-    { id: 'power', kind: 'power', pos: state.power.pos, radius: 1.6, cost: 0, label: 'Power', zone: state.power.zone, enabled: () => !state.power.on },
+    { id: 'power', kind: 'power', pos: state.power.pos, radius: 1.6, cost: 0, label: 'Energia', zone: state.power.zone, enabled: () => !state.power.on },
     ...state.windows.map((w) => ({
       id: `boards-${w.id}`, kind: 'boards', window: w.id, pos: [w.pos[0] - w.normal[0] * 0.9, 1.0, w.pos[2] - w.normal[2] * 0.9],
-      radius: 1.6, cost: 0, label: 'Rebuild', zone: w.zone, hold: T.boards.repairEvery, enabled: () => w.boards < w.max,
+      radius: 1.6, cost: 0, label: 'Consertar tábuas', zone: w.zone, hold: T.boards.repairEvery, enabled: () => w.boards < w.max,
     })),
   ];
 }

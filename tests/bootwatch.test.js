@@ -29,16 +29,16 @@ describe('boot watch: the details text', () => {
 
   it('says everything a bug report needs, in plain lines', () => {
     const t = buildDetails(base);
-    expect(t).toContain('Browser: Mozilla/5.0 (Windows NT 10.0)');
-    expect(t).toContain('Graphics: ANGLE (NVIDIA GeForce GTX 1060 Direct3D11)');
-    expect(t).toContain('KHR_parallel_shader_compile: yes   EXT_color_buffer_float: yes');
-    expect(t).toContain('Stage: shaders (still running)');
-    expect(t).toContain('Seconds per stage: renderer 0.2, zombies 4.1, shaders 48.0');
-    expect(t).toContain('Shaders ready: 40 / 67 programs (parallel)');
-    expect(t).toContain('Context lost: no');
-    expect(t).toContain('Longest pause: 1.4 s (level)');
-    expect(t).toContain('Errors: none');
-    expect(t).toContain('52.3 s after the page opened');
+    expect(t).toContain('Navegador: Mozilla/5.0 (Windows NT 10.0)');
+    expect(t).toContain('Gráficos: ANGLE (NVIDIA GeForce GTX 1060 Direct3D11)');
+    expect(t).toContain('KHR_parallel_shader_compile: sim   EXT_color_buffer_float: sim');
+    expect(t).toContain('Etapa: shaders (ainda executando)');
+    expect(t).toContain('Segundos por etapa: renderer 0.2, zombies 4.1, shaders 48.0');
+    expect(t).toContain('Shaders prontos: 40 / 67 programas (parallel)');
+    expect(t).toContain('Contexto perdido: não');
+    expect(t).toContain('Maior pausa: 1.4 s (level)');
+    expect(t).toContain('Erros: nenhum');
+    expect(t).toContain('52.3 s após abrir a página');
   });
 
   it('lists the first errors, shader logs longer than the rest, one line each', () => {
@@ -46,21 +46,21 @@ describe('boot watch: the details text', () => {
     const errors = [shader, `[error] ${'y'.repeat(2000)}`, 'a\nb', '4', '5', '6', '7'];
     const t = buildDetails({ ...base, errors, lost: true, restored: 1, parallel: false, programs: { ready: 3, total: 9, mode: 'sliced', timedOut: true } });
     const lines = t.split('\n');
-    expect(t).toContain('Errors (7, first 6):');
+    expect(t).toContain('Erros (7, primeiros 6):');
     const sh = lines.find((l) => l.includes('[shader]'));
     expect(sh.length).toBe(2 + 1500);
     expect(lines.find((l) => l.startsWith('- [error]')).length).toBe(2 + 600);
     expect(t).toContain('- a | b');
     expect(t).not.toContain('- 7');
-    expect(t).toContain('Context lost: yes (given back 1 time)');
-    expect(t).toContain('KHR_parallel_shader_compile: no');
-    expect(t).toContain('Shaders ready: 3 / 9 draws (sliced), gave up waiting');
+    expect(t).toContain('Contexto perdido: sim (restaurado 1 vez)');
+    expect(t).toContain('KHR_parallel_shader_compile: não');
+    expect(t).toContain('Shaders prontos: 3 / 9 desenhos (sliced), tempo esgotado');
   });
 
   it('labels the progress line', () => {
-    expect(warmLabel({ ready: 23, total: 67 })).toBe('Preparing graphics 23 / 67');
-    expect(warmLabel({ ready: 0, total: 0 })).toBe('Preparing graphics');
-    expect(warmLabel({ ready: 9, total: 4 })).toBe('Preparing graphics 4 / 4');
+    expect(warmLabel({ ready: 23, total: 67 })).toBe('Preparando gráficos 23 / 67');
+    expect(warmLabel({ ready: 0, total: 0 })).toBe('Preparando gráficos');
+    expect(warmLabel({ ready: 9, total: 4 })).toBe('Preparando gráficos 4 / 4');
   });
 
   it('reads the device, and leaves what it cannot read unknown', () => {
@@ -100,7 +100,7 @@ describe('boot watch: on the page', () => {
     watch.stage('shaders');
     watch.progress({ ready: 3, total: 67, mode: 'parallel' });
     const status = doc.getElementById('boot-status');
-    expect(status.textContent).toBe('Preparing graphics 3 / 67');
+    expect(status.textContent).toBe('Preparando gráficos 3 / 67');
     const note = doc.getElementById('boot-note');
     expect(note.textContent).toBe(NOTE_TEXT);
     expect(note.hidden).toBe(true);
@@ -109,7 +109,7 @@ describe('boot watch: on the page', () => {
     win.advance(200);
     expect(note.hidden).toBe(false);
     watch.progress({ ready: 67, total: 67, mode: 'parallel' });
-    expect(status.textContent).toBe('Preparing graphics 67 / 67');
+    expect(status.textContent).toBe('Preparando gráficos 67 / 67');
     watch.ready();
     expect(note.hidden).toBe(true);
   });
@@ -131,20 +131,20 @@ describe('boot watch: on the page', () => {
     win.advance(20);
     const box = doc.getElementById('boot-watch');
     expect(box).not.toBe(null);
-    expect(textOf(box)).toContain('Still loading');
-    expect(textOf(box)).toContain('Preparing graphics 40 / 67. 45 s so far');
+    expect(textOf(box)).toContain('Ainda carregando');
+    expect(textOf(box)).toContain('Preparando gráficos 40 / 67. 45 s até agora');
     win.advance(3000);
-    expect(textOf(box)).toContain('48 s so far');
+    expect(textOf(box)).toContain('48 s até agora');
     // Copy details puts the text on the clipboard and shows it
     let copied = null;
     win.navigator.clipboard = { writeText: (t) => { copied = t; return Promise.resolve(); } };
-    const copy = box.querySelector('.gs-bw-actions').children.find((b) => b.textContent === 'Copy details');
+    const copy = box.querySelector('.gs-bw-actions').children.find((b) => b.textContent === 'Copiar detalhes');
     copy.click();
     await Promise.resolve();
-    expect(copied).toContain('Graveyard Shift: loading details');
-    expect(copied).toContain('Stage: shaders (still running)');
-    expect(copied).toContain('Shaders ready: 40 / 67 programs (parallel)');
-    expect(copy.textContent).toBe('Copied');
+    expect(copied).toContain('Graveyard Shift: detalhes do carregamento');
+    expect(copied).toContain('Etapa: shaders (ainda executando)');
+    expect(copied).toContain('Shaders prontos: 40 / 67 programas (parallel)');
+    expect(copy.textContent).toBe('Copiado');
     watch.ready();
     expect(doc.getElementById('boot-watch')).toBe(null);
   });
@@ -157,8 +157,8 @@ describe('boot watch: on the page', () => {
     win.advance(SLOW_MS + 1000);
     const box = doc.getElementById('boot-watch');
     expect(textOf(box)).toContain('zombies: no bodies');
-    expect(watch.details()).toContain('Stages that failed: zombies');
-    box.querySelector('.gs-bw-actions').children.find((b) => b.textContent === 'Dismiss').click();
+    expect(watch.details()).toContain('Etapas que falharam: zombies');
+    box.querySelector('.gs-bw-actions').children.find((b) => b.textContent === 'Fechar').click();
     expect(doc.getElementById('boot-watch')).toBe(null);
   });
 
@@ -169,10 +169,10 @@ describe('boot watch: on the page', () => {
     canvas.dispatch('webglcontextlost');
     win.advance(LOST_WAIT_MS + 10);
     const fail = doc.getElementById('boot-failed');
-    expect(textOf(fail)).toContain('Graphics context lost');
-    fail.querySelector('.gs-bw-actions').children.find((b) => b.textContent === 'Reload').click();
+    expect(textOf(fail)).toContain('Contexto gráfico perdido');
+    fail.querySelector('.gs-bw-actions').children.find((b) => b.textContent === 'Recarregar').click();
     expect(win.reloaded).toBe(1);
-    expect(watch.details()).toContain('Context lost: yes');
+    expect(watch.details()).toContain('Contexto perdido: sim');
 
     const b = setup();
     const c2 = b.doc.createElement('canvas');
@@ -183,7 +183,7 @@ describe('boot watch: on the page', () => {
     c2.dispatch('webglcontextrestored');
     b.win.advance(LOST_WAIT_MS + 10);
     expect(b.doc.getElementById('boot-failed')).toBe(null);
-    return Promise.resolve().then(() => { expect(back).toBe(true); expect(b.watch.details()).toContain('Context lost: no (given back 1 time)'); });
+    return Promise.resolve().then(() => { expect(back).toBe(true); expect(b.watch.details()).toContain('Contexto perdido: não (restaurado 1 vez)'); });
   });
 
   it('waits for the restore when the context says it is lost before its event arrives', async () => {
@@ -216,7 +216,7 @@ describe('boot watch: on the page', () => {
   it('a fatal boot error: the full message', () => {
     const { doc, watch } = setup();
     watch.fatal(new Error('boom'));
-    expect(textOf(doc.getElementById('boot-failed'))).toContain('could not finish loading');
+    expect(textOf(doc.getElementById('boot-failed'))).toContain('Não foi possível terminar de carregar');
   });
 });
 
@@ -226,10 +226,10 @@ describe('boot watch: software renderer and console', () => {
     const gl = { RENDERER: 1, isContextLost: () => false, getParameter: () => 'ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0, D3D11)', getExtension: () => null };
     watch.attach({ getContext: () => gl, domElement: null });
     const soft = doc.getElementById('boot-soft');
-    expect(textOf(soft)).toContain('Your browser is drawing without your graphics card');
-    expect(textOf(soft)).toContain('Chrome or Edge');
+    expect(textOf(soft)).toContain('Seu navegador está renderizando sem a placa de vídeo');
+    expect(textOf(soft)).toContain('Chrome ou Edge');
     expect(textOf(soft)).toContain('Firefox');
-    expect(watch.details()).toContain('Software renderer: yes');
+    expect(watch.details()).toContain('Renderizador por software: sim');
   });
 
   it('a hardware renderer: no notice, and the details say no', () => {
@@ -237,7 +237,7 @@ describe('boot watch: software renderer and console', () => {
     const gl = { RENDERER: 1, isContextLost: () => false, getParameter: () => 'ANGLE (Apple, ANGLE Metal Renderer: Apple M5)', getExtension: () => null };
     watch.attach({ getContext: () => gl, domElement: null });
     expect(doc.getElementById('boot-soft')).toBe(null);
-    expect(watch.details()).toContain('Software renderer: no');
+    expect(watch.details()).toContain('Renderizador por software: não');
   });
 
   it('writes the details to console.info when still loading, again every 30 s, and at ready', () => {
