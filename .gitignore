@@ -12,3 +12,6 @@ server/.wrangler/
 
 # generated shader dumps (scripts/dump-boot-shaders.mjs)
 scripts/shaders-*.json
+
+# android build intermediates and local keystore
+android/build
