@@ -42,7 +42,9 @@ export function createRenderer(G) {
   const canvas = document.createElement('canvas');
   // The default framebuffer only ever receives the final fullscreen pass: no depth, stencil or MSAA.
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
-  if (!gl || !gl.getExtension('EXT_color_buffer_float')) {
+  const hasFloat = !!(gl && gl.getExtension('EXT_color_buffer_float'));
+  const hasHalfFloat = !!(gl && (hasFloat || gl.getExtension('EXT_color_buffer_half_float')));
+  if (!gl || !hasHalfFloat) {
     showOverlay('gfx-unsupported', 'Este jogo precisa de WebGL2',
       'Seu navegador ou driver gráfico não oferece suporte a WebGL2 com renderização em ponto flutuante. Use uma versão atual do Chrome e verifique se a aceleração de hardware está ativada.', false);
     throw new Error('WebGL2 with float render targets is unavailable');

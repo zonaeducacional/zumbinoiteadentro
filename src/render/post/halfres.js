@@ -3,7 +3,7 @@
 // Low-res texel (i, j) holds the depth of full-res texel (s*i, s*j), s = the factor; every low-res
 // shader reconstructs its view ray through that texel's centre, so low-res results and depths
 // always belong together. (The GLSL names say "half" for both factors.)
-import { WebGLRenderTarget, RedFormat, FloatType, NearestFilter, Vector2 } from 'three';
+import { WebGLRenderTarget, RedFormat, FloatType, HalfFloatType, NearestFilter, Vector2 } from 'three';
 
 const DEPTH_FRAG = /* glsl */ `
 uniform sampler2D tDepth;
@@ -90,7 +90,9 @@ export function lowRes(post, factor) {
   let byFactor = registry.get(post);
   if (!byFactor) { byFactor = {}; registry.set(post, byFactor); }
   if (byFactor[factor]) return byFactor[factor];
-  const target = new WebGLRenderTarget(2, 2, { format: RedFormat, type: FloatType, minFilter: NearestFilter, magFilter: NearestFilter, depthBuffer: false });
+  const gl = post.renderer && post.renderer.getContext ? post.renderer.getContext() : null;
+  const depthType = !gl || gl.getExtension('EXT_color_buffer_float') ? FloatType : HalfFloatType;
+  const target = new WebGLRenderTarget(2, 2, { format: RedFormat, type: depthType, minFilter: NearestFilter, magFilter: NearestFilter, depthBuffer: false });
   const scale = { value: factor };
   const depthMat = post.fsMaterial({
     fragmentShader: DEPTH_FRAG,

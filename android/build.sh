@@ -11,15 +11,13 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 tools="$ANDROID_HOME/build-tools/35.0.0"
 platform="$ANDROID_HOME/platforms/android-35/android.jar"
-apk_out="dist/A-Ultima-Parada-v1.0.0-Android.apk"
+apk_out="dist/A-Ultima-Parada-v1.0.1-Android.apk"
 
-if [[ ! -f "dist/index.html" ]]; then
-  NODE_BIN="/home/sergio/.nvm/versions/node/v22.23.3/bin/node"
-  if [[ ! -x "$NODE_BIN" ]]; then
-    NODE_BIN="$(command -v node)"
-  fi
-  "$NODE_BIN" scripts/build.mjs
+NODE_BIN="/home/sergio/.nvm/versions/node/v22.23.3/bin/node"
+if [[ ! -x "$NODE_BIN" ]]; then
+  NODE_BIN="$(command -v node)"
 fi
+"$NODE_BIN" scripts/build.mjs
 
 rm -rf android/build/assets android/build/classes android/build/dex
 mkdir -p android/build/assets android/build/classes android/build/dex dist
@@ -57,6 +55,9 @@ fi
   --ks "$key" \
   --ks-pass pass:android \
   --ks-key-alias aultimaparada \
+  --v1-signing-enabled true \
+  --v2-signing-enabled true \
+  --v3-signing-enabled true \
   --out "$apk_out" \
   android/build/aligned.apk
 
